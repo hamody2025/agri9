@@ -1,0 +1,52 @@
+# AgriHire Australia — Netlify Redirects
+
+# Auth
+/login               /login.html                                        200
+/register            /pages/agrihire-registration.html                  200
+/signup              /pages/agrihire-registration.html                  200
+
+# Employer
+/employer            /pages/agrihire-employer-dashboard.html            200
+/dashboard           /pages/agrihire-employer-dashboard.html            200
+/post-job            /pages/agrihire-postjob-system.html                200
+/applicants          /pages/agrihire-applicants.html                    200
+/find-workers        /pages/agrihire-worker-search.html                 200
+/workers-near-me     /pages/agrihire-workers-near-me.html               200
+/job-offer           /pages/agrihire-job-offer.html                     200
+/employer-profile    /pages/agrihire-employer-profile.html              200
+/candidates          /pages/agrihire-candidate-management.html          200
+/hiring              /pages/agrihire-candidate-management.html          200
+
+# Worker
+/worker              /pages/agrihire-worker-profile.html                200
+/profile             /pages/agrihire-worker-profile.html                200
+/farms-near-me       /pages/agrihire-farms-near-me.html                 200
+/worker-preview      /pages/agrihire-worker-profile-preview.html        200
+/jobs                /pages/agrihire-worker-jobs.html                   200
+/my-jobs             /pages/agrihire-worker-jobs.html                   200
+/feed                /pages/agrihire-worker-jobs.html                   200
+/find-jobs           /pages/agrihire-employee-dashboard.html            200
+
+# Visa & Registration
+/visa                /pages/agrihire-visa-database.html                 200
+/visas               /pages/agrihire-visa-database.html                 200
+/visa-guide          /pages/agrihire-visa-system.html                   200
+/visa-overseas       /pages/agrihire-visa-overseas.html                 200
+/volunteer           /pages/agrihire-visa-system.html                   200
+
+# Tools
+/chat                /pages/agrihire-chat-translation.html              200
+/messages            /pages/agrihire-chat-translation.html              200
+/location            /pages/agrihire-seek-location.html                 200
+/pricing             /pages/agrihire-pricing.html                       200
+/support             /support.html                                       200
+/help                /support.html                                       200
+/contact             /support.html                                       200
+/setup               /setup.html                                         200
+/agent               /agent.html                                         200
+
+# Auth callback
+/auth/callback       /auth/callback.html                                200
+
+# 404
+/*                   /404.html                                          404

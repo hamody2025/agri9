@@ -1,0 +1,1998 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="AgriHire Australia — GPS-powered agricultural recruitment. Find farm workers or farm work across Australia.">
+<title>AgriHire Australia — Agricultural Recruitment Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+  /* ── AgriHire Brand Colors (from official logo) ── */
+  --navy:    #0D1B2E;
+  --navy2:   #132338;
+  --navy3:   #1A2E48;
+  --agri:    #4A9B3F;
+  --gold:    #D4A843;
+  --gold2:   #E8C060;
+  --grass:   #4A9B3F;
+  --sage:    #3A7A30;
+  --cream:   #F4F7F2;
+  --mist:    #EEF2EC;
+  --white:   #FFFFFF;
+  --text:    #0D1B2E;
+  --sub:     #5A7A6A;
+  --border:  rgba(74,155,63,.15);
+  --green:   #4A9B3F;
+  --red:     #E74C3C;
+  --blue:    #2980B9;
+  --purple:  #8E44AD;
+  --orange:  #E67E22;
+  --earth:   #0D1B2E;
+  --soil:    #132338;
+  --wheat:   #D4A843;
+  --teal:    #16A085;
+}
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ===== NAVBAR ===== */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    padding: 0 48px;
+    height: 72px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(250,247,240,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    transition: all 0.3s;
+  }
+
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none;
+  }
+
+  .nav-logo-icon {
+    width: 38px; height: 38px;
+    background:var(--navy);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+
+  .nav-logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--earth);
+    line-height: 1;
+  }
+
+  .nav-logo-text span { color: var(--wheat); }
+
+  .nav-links {
+    display: flex; align-items: center; gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--soil);
+    letter-spacing: 0.02em;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--earth); }
+
+  .nav-actions {
+    display: flex; gap: 12px; align-items: center;
+  }
+
+  .btn-ghost {
+    padding: 9px 20px;
+    border: 1.5px solid var(--soil);
+    border-radius: 6px;
+    background: transparent;
+    color: var(--soil);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px; font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-ghost:hover { background: var(--soil); color: white; }
+
+  .btn-primary {
+    padding: 9px 20px;
+    border: none;
+    border-radius: 6px;
+    background:var(--navy);
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px; font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.02em;
+  }
+
+  .btn-primary:hover { background: var(--soil); transform: translateY(-1px); }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 72px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg-pattern {
+    position: absolute; inset: 0; z-index: 0;
+    background-image:
+      radial-gradient(circle at 20% 80%, rgba(107,124,92,0.08) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(212,168,83,0.10) 0%, transparent 50%),
+      radial-gradient(circle at 50% 50%, rgba(44,24,16,0.03) 0%, transparent 70%);
+  }
+
+  /* Grain texture overlay */
+  .hero-bg-pattern::after {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    opacity: 0.4;
+    pointer-events: none;
+  }
+
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 80px 60px 80px 80px;
+    position: relative; z-index: 1;
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--mist);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--soil);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    width: fit-content;
+    margin-bottom: 32px;
+    animation: fadeSlideUp 0.6s ease both;
+  }
+
+  .hero-badge-dot {
+    width: 6px; height: 6px;
+    background: var(--grass);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(44px, 5vw, 68px);
+    font-weight: 900;
+    line-height: 1.05;
+    color: var(--earth);
+    margin-bottom: 24px;
+    animation: fadeSlideUp 0.7s 0.1s ease both;
+  }
+
+  .hero-title .accent {
+    color: var(--wheat);
+    font-style: italic;
+  }
+
+  .hero-title .underline-text {
+    position: relative;
+    display: inline-block;
+  }
+
+  .hero-title .underline-text::after {
+    content: '';
+    position: absolute;
+    bottom: 2px; left: 0; right: 0;
+    height: 4px;
+    background: var(--grass);
+    border-radius: 2px;
+    transform: scaleX(0);
+    transform-origin: left;
+    animation: lineGrow 0.8s 0.8s cubic-bezier(0.16,1,0.3,1) forwards;
+  }
+
+  @keyframes lineGrow { to { transform: scaleX(1); } }
+
+  .hero-sub {
+    font-size: 18px;
+    line-height: 1.7;
+    color: var(--subtext);
+    max-width: 480px;
+    margin-bottom: 40px;
+    font-weight: 400;
+    animation: fadeSlideUp 0.7s 0.2s ease both;
+  }
+
+  .hero-cta-group {
+    display: flex; gap: 14px; flex-wrap: wrap;
+    margin-bottom: 56px;
+    animation: fadeSlideUp 0.7s 0.3s ease both;
+  }
+
+  .btn-hero-primary {
+    padding: 16px 32px;
+    background:var(--navy);
+    color: white;
+    border: none; border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px; font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s;
+    display: flex; align-items: center; gap: 8px;
+    letter-spacing: 0.01em;
+  }
+
+  .btn-hero-primary:hover {
+    background: var(--soil);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(44,24,16,0.25);
+  }
+
+  .btn-hero-secondary {
+    padding: 16px 32px;
+    background: transparent;
+    color: var(--earth);
+    border: 2px solid var(--earth);
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px; font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s;
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  .btn-hero-secondary:hover {
+    background:var(--navy);
+    color: white;
+    transform: translateY(-2px);
+  }
+
+  .hero-stats {
+    display: flex; gap: 40px;
+    animation: fadeSlideUp 0.7s 0.4s ease both;
+  }
+
+  .stat-item {}
+
+  .stat-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--earth);
+    letter-spacing: -0.02em;
+  }
+
+  .stat-num span { color: var(--wheat); }
+
+  .stat-label {
+    font-size: 12px;
+    color: var(--subtext);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-top: 2px;
+  }
+
+  /* ===== HERO RIGHT ===== */
+  .hero-right {
+    display: flex; align-items: center; justify-content: center;
+    padding: 80px 60px;
+    position: relative; z-index: 1;
+    animation: fadeSlideUp 0.8s 0.2s ease both;
+  }
+
+  .hero-card-stack {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+  }
+
+  .card-bg {
+    position: absolute;
+    background: var(--mist);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+  }
+
+  .card-bg-1 {
+    inset: 20px -10px -10px 10px;
+    transform: rotate(3deg);
+    background: rgba(107,124,92,0.08);
+  }
+
+  .card-bg-2 {
+    inset: 10px -5px -5px 5px;
+    transform: rotate(1.5deg);
+    background: rgba(212,168,83,0.06);
+  }
+
+  .hero-main-card {
+    position: relative;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 32px;
+    box-shadow: 0 20px 60px rgba(44,24,16,0.12), 0 4px 16px rgba(44,24,16,0.06);
+  }
+
+  .card-header {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    margin-bottom: 24px;
+  }
+
+  .card-farm-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--earth);
+  }
+
+  .card-farm-loc {
+    font-size: 13px;
+    color: var(--subtext);
+    margin-top: 3px;
+    display: flex; align-items: center; gap: 4px;
+  }
+
+  .badge-verified {
+    background: rgba(74,124,89,0.1);
+    color: var(--grass);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 100px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    display: flex; align-items: center; gap: 5px;
+  }
+
+  .card-role {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+
+  .card-tags {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  .tag {
+    padding: 5px 12px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+  }
+
+  .tag-soil { background: rgba(92,61,46,0.1); color: var(--soil); }
+  .tag-grass { background: rgba(74,124,89,0.1); color: var(--grass); }
+  .tag-wheat { background: rgba(212,168,83,0.15); color: var(--gold); }
+
+  .card-details {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .detail-item {
+    background: var(--mist);
+    border-radius: 10px;
+    padding: 12px;
+  }
+
+  .detail-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--subtext);
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .detail-value {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    display: flex; align-items: center; gap: 6px;
+  }
+
+  .visa-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  .visa-green { background: #27AE60; }
+  .visa-yellow { background: #F39C12; }
+  .visa-red { background: #E74C3C; }
+
+  .card-accommodation {
+    background: linear-gradient(135deg, rgba(74,124,89,0.06), rgba(107,124,92,0.04));
+    border: 1px solid rgba(74,124,89,0.15);
+    border-radius: 12px;
+    padding: 14px;
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .accomm-icon { font-size: 24px; }
+
+  .accomm-text { flex: 1; }
+
+  .accomm-title { font-size: 13px; font-weight: 700; color: var(--earth); }
+
+  .accomm-sub { font-size: 12px; color: var(--subtext); margin-top: 2px; }
+
+  .accomm-badge {
+    font-size: 11px; font-weight: 700;
+    color: var(--grass);
+    background: rgba(74,124,89,0.1);
+    padding: 3px 8px; border-radius: 100px;
+  }
+
+  .card-apply-btn {
+    width: 100%;
+    padding: 14px;
+    background:var(--navy);
+    color: white;
+    border: none; border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px; font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.01em;
+  }
+
+  .card-apply-btn:hover { background: var(--soil); }
+
+  /* Floating mini cards */
+  .float-card {
+    position: absolute;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 16px;
+    box-shadow: 0 8px 24px rgba(44,24,16,0.10);
+    font-size: 12px;
+    font-weight: 600;
+    animation: float 4s ease-in-out infinite;
+  }
+
+  .float-card-1 {
+    top: -20px; right: -30px;
+    color: var(--grass);
+    display: flex; align-items: center; gap: 8px;
+    animation-delay: 0s;
+  }
+
+  .float-card-2 {
+    bottom: 40px; left: -30px;
+    color: var(--gold);
+    display: flex; align-items: center; gap: 8px;
+    animation-delay: 1.5s;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+  }
+
+  @keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===== PORTAL SECTION ===== */
+  .portals {
+    background:var(--navy);
+    padding: 100px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .portals::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(212,168,83,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--wheat);
+    margin-bottom: 16px;
+    opacity: 0.8;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(34px, 4vw, 52px);
+    font-weight: 900;
+    color: white;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+
+  .section-sub {
+    font-size: 17px;
+    color: rgba(255,255,255,0.6);
+    max-width: 540px;
+    line-height: 1.7;
+    margin-bottom: 60px;
+  }
+
+  .portals-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .portal-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 20px;
+    padding: 36px 32px;
+    transition: all 0.3s;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .portal-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    border-radius: 20px 20px 0 0;
+    transition: opacity 0.3s;
+    opacity: 0;
+  }
+
+  .portal-card:hover {
+    background: rgba(255,255,255,0.09);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    border-color: rgba(255,255,255,0.15);
+  }
+
+  .portal-card:hover::before { opacity: 1; }
+
+  .portal-employer::before { background: linear-gradient(90deg, var(--wheat), #E8B945); }
+  .portal-worker::before { background: linear-gradient(90deg, var(--grass), #5A9B6A); }
+  .portal-overseas::before { background: linear-gradient(90deg, #5B8ACF, #7BA7E0); }
+
+  .portal-icon {
+    font-size: 44px;
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  .portal-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 8px;
+  }
+
+  .portal-desc {
+    font-size: 14px;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.7;
+    margin-bottom: 28px;
+  }
+
+  .portal-features {
+    list-style: none;
+    display: flex; flex-direction: column; gap: 9px;
+    margin-bottom: 32px;
+  }
+
+  .portal-features li {
+    font-size: 13px;
+    color: rgba(255,255,255,0.7);
+    display: flex; align-items: center; gap: 10px;
+    font-weight: 500;
+  }
+
+  .feat-check {
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px;
+    flex-shrink: 0;
+  }
+
+  .portal-employer .feat-check { background: rgba(212,168,83,0.2); color: var(--wheat); }
+  .portal-worker .feat-check { background: rgba(74,124,89,0.25); color: #7BC88A; }
+  .portal-overseas .feat-check { background: rgba(91,138,207,0.2); color: #7BA7E0; }
+
+  .portal-btn {
+    width: 100%;
+    padding: 13px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.15);
+    background: rgba(255,255,255,0.06);
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px; font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.02em;
+  }
+
+  .portal-card:hover .portal-btn {
+    background: rgba(255,255,255,0.12);
+    border-color: rgba(255,255,255,0.25);
+  }
+
+  /* ===== AI FEATURES ===== */
+  .ai-section {
+    padding: 100px 80px;
+    background: var(--cream);
+  }
+
+  .ai-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .ai-feature-list {
+    display: flex; flex-direction: column; gap: 20px;
+    margin-top: 40px;
+  }
+
+  .ai-feature {
+    display: flex; gap: 20px;
+    padding: 24px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+
+  .ai-feature:hover {
+    transform: translateX(6px);
+    box-shadow: 0 8px 24px rgba(44,24,16,0.08);
+    border-color: rgba(212,168,83,0.3);
+  }
+
+  .ai-feature-icon {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+
+  .ai-feature-content {}
+
+  .ai-feature-name {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--earth);
+    margin-bottom: 5px;
+  }
+
+  .ai-feature-desc {
+    font-size: 13px;
+    color: var(--subtext);
+    line-height: 1.6;
+  }
+
+  .ai-visual {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 32px;
+    box-shadow: 0 16px 48px rgba(44,24,16,0.08);
+  }
+
+  .ai-visual-title {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--subtext);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  .match-score-bar {
+    margin-bottom: 20px;
+  }
+
+  .match-row {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .match-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--subtext);
+    width: 130px;
+    flex-shrink: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .match-bar-wrap {
+    flex: 1;
+    height: 8px;
+    background: var(--mist);
+    border-radius: 100px;
+    overflow: hidden;
+  }
+
+  .match-bar {
+    height: 100%;
+    border-radius: 100px;
+    transition: width 1.5s cubic-bezier(0.16,1,0.3,1);
+  }
+
+  .match-pct {
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--earth);
+    width: 36px;
+    text-align: right;
+  }
+
+  .total-score {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px;
+    background:var(--navy);
+    border-radius: 14px;
+    margin-top: 20px;
+  }
+
+  .total-score-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.7);
+    letter-spacing: 0.04em;
+  }
+
+  .total-score-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--wheat);
+  }
+
+  /* Visa indicator panel */
+  .visa-panel {
+    margin-top: 20px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  .visa-panel-header {
+    background: var(--mist);
+    padding: 12px 16px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--subtext);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+
+  .visa-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 12px 16px;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+  }
+
+  .visa-row-label { color: var(--subtext); font-weight: 500; }
+
+  .visa-row-value { font-weight: 700; color: var(--earth); }
+
+  .visa-status-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 100px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .status-green { background: rgba(39,174,96,0.1); color: #27AE60; }
+  .status-yellow { background: rgba(243,156,18,0.1); color: #D68910; }
+  .status-red { background: rgba(231,76,60,0.1); color: #E74C3C; }
+
+  /* ===== ACCOMMODATION ===== */
+  .accomm-section {
+    padding: 100px 80px;
+    background: var(--mist);
+  }
+
+  .accomm-showcase {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    margin-top: 60px;
+  }
+
+  .accomm-card-main {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(44,24,16,0.08);
+  }
+
+  .accomm-photos-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px;
+    height: 220px;
+  }
+
+  .accomm-photo {
+    background: var(--mist);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 32px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .accomm-photo-label {
+    position: absolute;
+    bottom: 6px; left: 6px;
+    background: rgba(0,0,0,0.6);
+    color: white;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 100px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .accomm-photo:nth-child(1) { background: linear-gradient(135deg, #D4E8D0, #B8D4B0); }
+  .accomm-photo:nth-child(2) { background: linear-gradient(135deg, #E8D8C0, #D4C0A0); }
+  .accomm-photo:nth-child(3) { background: linear-gradient(135deg, #C0D0E0, #A8C0D4); }
+  .accomm-photo:nth-child(4) { background: linear-gradient(135deg, #E0D4C0, #CCC0A0); }
+
+  .accomm-info {
+    padding: 24px;
+  }
+
+  .accomm-info-row {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 16px;
+  }
+
+  .accomm-info-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--earth);
+  }
+
+  .accomm-info-price {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--grass);
+    background: rgba(74,124,89,0.1);
+    padding: 4px 12px;
+    border-radius: 100px;
+  }
+
+  .accomm-chips {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .accomm-chip {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--soil);
+    background: var(--mist);
+    border: 1px solid var(--border);
+    padding: 5px 12px;
+    border-radius: 100px;
+    display: flex; align-items: center; gap: 5px;
+  }
+
+  .ai-verified-stamp {
+    display: flex; align-items: center; gap: 8px;
+    background: rgba(74,124,89,0.06);
+    border: 1px solid rgba(74,124,89,0.2);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--grass);
+  }
+
+  .accomm-features {
+    display: flex; flex-direction: column; gap: 16px;
+  }
+
+  .accomm-feat {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    display: flex; gap: 16px; align-items: flex-start;
+  }
+
+  .accomm-feat-icon {
+    font-size: 28px; flex-shrink: 0;
+  }
+
+  .accomm-feat-title {
+    font-size: 15px; font-weight: 700; color: var(--earth);
+    margin-bottom: 4px;
+  }
+
+  .accomm-feat-desc {
+    font-size: 13px; color: var(--subtext); line-height: 1.5;
+  }
+
+  /* ===== PRICING ===== */
+  .pricing-section {
+    padding: 100px 80px;
+    background: var(--cream);
+  }
+
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 60px;
+    align-items: start;
+  }
+
+  .pricing-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 36px 32px;
+    transition: all 0.25s;
+  }
+
+  .pricing-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(44,24,16,0.1);
+  }
+
+  .pricing-card.featured {
+    background:var(--navy);
+    border-color: var(--earth);
+    position: relative;
+    overflow: visible;
+  }
+
+  .featured-badge {
+    position: absolute;
+    top: -14px; left: 50%; transform: translateX(-50%);
+    background: var(--wheat);
+    color: var(--earth);
+    font-size: 11px; font-weight: 800;
+    padding: 5px 16px;
+    border-radius: 100px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .pricing-plan { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--subtext); margin-bottom: 12px; }
+  .pricing-card.featured .pricing-plan { color: rgba(255,255,255,0.5); }
+
+  .pricing-price { font-family: 'Space Mono', monospace; font-size: 48px; font-weight: 700; color: var(--earth); line-height: 1; }
+  .pricing-card.featured .pricing-price { color: var(--wheat); }
+
+  .pricing-period { font-size: 14px; color: var(--subtext); margin-bottom: 24px; }
+  .pricing-card.featured .pricing-period { color: rgba(255,255,255,0.5); }
+
+  .pricing-desc { font-size: 14px; color: var(--subtext); line-height: 1.6; margin-bottom: 28px; }
+  .pricing-card.featured .pricing-desc { color: rgba(255,255,255,0.6); }
+
+  .pricing-features { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 32px; }
+
+  .pricing-features li {
+    font-size: 14px; color: var(--text);
+    display: flex; align-items: center; gap: 10px;
+  }
+
+  .pricing-card.featured .pricing-features li { color: rgba(255,255,255,0.8); }
+
+  .check-icon { color: var(--grass); font-size: 16px; font-weight: 700; }
+  .pricing-card.featured .check-icon { color: var(--wheat); }
+
+  .pricing-btn {
+    width: 100%; padding: 14px;
+    border-radius: 10px; border: 2px solid var(--earth);
+    background: transparent; color: var(--earth);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px; font-weight: 700;
+    cursor: pointer; transition: all 0.2s;
+    letter-spacing: 0.02em;
+  }
+
+  .pricing-btn:hover { background:var(--navy); color: white; }
+
+  .pricing-card.featured .pricing-btn {
+    background: var(--wheat); border-color: var(--wheat); color: var(--earth);
+  }
+
+  .pricing-card.featured .pricing-btn:hover {
+    background: #E8B945; border-color: #E8B945;
+  }
+
+  /* ===== NEARBY WORKERS ===== */
+  .nearby-section {
+    padding: 100px 80px;
+    background: var(--mist);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .nearby-map-mockup {
+    margin-top: 60px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 16px 48px rgba(44,24,16,0.08);
+  }
+
+  .map-header {
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+
+  .map-title {
+    font-weight: 700; color: var(--earth);
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  .map-filters {
+    display: flex; gap: 8px;
+  }
+
+  .map-filter-btn {
+    padding: 7px 16px;
+    border-radius: 100px;
+    border: 1.5px solid var(--border);
+    background: transparent;
+    font-size: 13px; font-weight: 600;
+    color: var(--subtext);
+    cursor: pointer; transition: all 0.2s;
+  }
+
+  .map-filter-btn.active {
+    background:var(--navy); color: white; border-color: var(--earth);
+  }
+
+  .map-body {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+  }
+
+  .map-visual {
+    height: 400px;
+    background: linear-gradient(135deg, #E8F4E0 0%, #D4ECC8 40%, #C0E4B0 100%);
+    position: relative;
+    overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* Decorative map lines */
+  .map-visual::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(107,124,92,0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(107,124,92,0.08) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .map-pin {
+    position: absolute;
+    display: flex; flex-direction: column; align-items: center;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+
+  .map-pin:hover { transform: scale(1.1); }
+
+  .map-pin-dot {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    border: 3px solid white;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    position: relative;
+  }
+
+  .map-pin-label {
+    background: white;
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--earth);
+    margin-top: 4px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    white-space: nowrap;
+  }
+
+  .pin-farm { background:var(--navy); }
+  .pin-available { background: #27AE60; }
+  .pin-open { background: #F39C12; }
+  .pin-closed { background: #E74C3C; }
+
+  .map-sidebar {
+    border-left: 1px solid var(--border);
+    display: flex; flex-direction: column;
+  }
+
+  .sidebar-header {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--subtext);
+  }
+
+  .worker-mini-card {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+
+  .worker-mini-card:hover { background: var(--mist); }
+
+  .worker-mini-header {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    margin-bottom: 8px;
+  }
+
+  .worker-mini-name { font-size: 14px; font-weight: 700; color: var(--earth); }
+  .worker-mini-dist { font-size: 11px; color: var(--subtext); font-weight: 600; }
+
+  .worker-mini-role {
+    font-size: 12px; color: var(--subtext); margin-bottom: 8px;
+  }
+
+  .worker-mini-tags {
+    display: flex; gap: 6px; flex-wrap: wrap;
+  }
+
+  .worker-mini-tag {
+    font-size: 10px; font-weight: 700;
+    padding: 3px 8px; border-radius: 100px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .avail-green { background: rgba(39,174,96,0.1); color: #27AE60; }
+  .avail-yellow { background: rgba(243,156,18,0.1); color: #D68910; }
+  .avail-red { background: rgba(231,76,60,0.1); color: #E74C3C; }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background:var(--navy);
+    color: white;
+    padding: 60px 80px 32px;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 48px;
+  }
+
+  .footer-brand-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 900;
+    color: white;
+    margin-bottom: 12px;
+  }
+
+  .footer-brand-name span { color: var(--wheat); }
+
+  .footer-tagline {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 16px;
+    text-transform: uppercase;
+  }
+
+  .footer-desc { font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.7; }
+
+  .footer-col-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(255,255,255,0.5); margin-bottom: 20px; }
+
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+
+  .footer-links a { font-size: 14px; color: rgba(255,255,255,0.65); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--wheat); }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 24px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+
+  .footer-copy { font-size: 12px; color: rgba(255,255,255,0.3); }
+
+  .footer-legal { display: flex; gap: 24px; }
+  .footer-legal a { font-size: 12px; color: rgba(255,255,255,0.3); text-decoration: none; transition: color 0.2s; }
+  .footer-legal a:hover { color: rgba(255,255,255,0.6); }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 900px) {
+    nav { padding: 0 24px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 60px 24px 40px; }
+    .hero-right { display: none; }
+    .portals { padding: 60px 24px; }
+    .portals-grid { grid-template-columns: 1fr; }
+    .ai-section { padding: 60px 24px; }
+    .ai-grid { grid-template-columns: 1fr; }
+    .accomm-section { padding: 60px 24px; }
+    .accomm-showcase { grid-template-columns: 1fr; }
+    .pricing-section { padding: 60px 24px; }
+    .pricing-grid { grid-template-columns: 1fr; }
+    .nearby-section { padding: 60px 24px; }
+    .map-body { grid-template-columns: 1fr; }
+    .map-sidebar { display: none; }
+    footer { padding: 48px 24px 24px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+    .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+  }
+</style>
+
+<style>
+/* ════ AgriHire Official Brand Override ════ */
+/* Colors extracted from official logo:
+   Navy bg: #0D1B2E | Green: #4A9B3F | Gold: #D4A843 | White: #FFF */
+
+/* Navbars & Sidebars → Navy */
+.topnav, .navbar, nav.topnav { background: #0D1B2E !important; }
+.sidebar { background: #0D1B2E !important; }
+
+/* Primary dark buttons → Navy */
+.btn-next, .btn-primary, .search-btn, .abn-verify-btn,
+.btn-next:not(.gold):not(.grass):not(.blue) {
+  background: #0D1B2E !important;
+}
+.btn-next:hover, .btn-primary:hover { background: #132338 !important; }
+
+/* Green accents → Logo green */
+.btn-next.grass, .btn-primary.grass,
+.comp-bar, .si.active .si-num,
+.aptab-inside.on, .vpill-inside.on,
+.chip.on:not(.gold) {
+  background: #4A9B3F !important;
+}
+
+/* Gold accents → Logo gold */
+.sb-logo-icon, .comp-pct,
+.btn-next.gold, .btn-primary.gold {
+  background: #D4A843 !important; color: #0D1B2E !important;
+}
+.btn-next.gold:hover { background: #C89030 !important; }
+
+/* Mode card selected stripe */
+.mc-inside.sel .mode-name { color: #4A9B3F !important; }
+.mc-outside.sel .mode-name { color: #2980B9 !important; }
+.mc-both.sel .mode-name { color: #D4A843 !important; }
+
+/* Nav active tab */
+.ntab.active, .dtab.on { background: #D4A843 !important; color: #0D1B2E !important; }
+
+/* Nav logo area */
+.sb-logo-icon { background: #4A9B3F !important; }
+
+/* Wheat/gold highlights */
+[style*="color:var(--wheat)"], .vc-num { color: #D4A843 !important; }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="/" class="nav-logo"><img src="/assets/logo.png" alt="AgriHire Australia" style="height:36px;object-fit:contain;"></a>
+  <ul class="nav-links">
+    <li><a href="#portals">Portals</a></li>
+    <li><a href="#ai">AI Matching</a></li>
+    <li><a href="#accommodation">Accommodation</a></li>
+    <li><a href="#workers">Find Workers</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn-ghost" onclick="location.href='/login.html'">Sign In</button>
+    <button class="btn-primary" onclick="location.href='/login.html'">Post a Job →</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-pattern"></div>
+
+  <div class="hero-left">
+    <div class="hero-badge">
+      <span class="hero-badge-dot"></span>
+      Australia's #1 AgriRecruit Platform
+    </div>
+    <h1 class="hero-title">
+      Know the <span class="accent">Visa.</span><br>
+      Know the <span class="accent">Skill.</span><br>
+      <span class="underline-text">Hire with Confidence.</span>
+    </h1>
+    <p class="hero-sub">
+      The only recruitment platform built exclusively for Australian agriculture, livestock, and dairy — connecting verified workers with farm owners through AI-powered matching.
+    </p>
+    <div class="hero-cta-group">
+      <button class="btn-hero-primary">
+        🌾 Post a Farm Job
+      </button>
+      <button class="btn-hero-secondary">
+        <span onclick="location.href='/pages/agrihire-worker-jobs.html'" style="cursor:pointer;">Find Farm Work →</span>
+      </button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">2.4<span>K+</span></div>
+        <div class="stat-label">Farm Jobs Live</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">18<span>K+</span></div>
+        <div class="stat-label">Verified Workers</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">94<span>%</span></div>
+        <div class="stat-label">Match Rate</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-card-stack">
+      <div class="card-bg card-bg-1"></div>
+      <div class="card-bg card-bg-2"></div>
+
+      <div class="hero-main-card">
+        <div class="card-header">
+          <div>
+            <div class="card-farm-name">Sunny Ridge Dairy Farm</div>
+            <div class="card-farm-loc">📍 Warragul, VIC — 62 km away</div>
+          </div>
+          <div class="badge-verified">✓ Verified</div>
+        </div>
+
+        <div class="card-role">Dairy Farm Hand</div>
+
+        <div class="card-tags">
+          <span class="tag tag-soil">Milking</span>
+          <span class="tag tag-grass">Animal Care</span>
+          <span class="tag tag-wheat">$28/hr</span>
+        </div>
+
+        <div class="card-details">
+          <div class="detail-item">
+            <div class="detail-label">Visa Status</div>
+            <div class="detail-value">
+              <span class="visa-dot visa-green"></span> 417 WHV
+            </div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-label">88 Days</div>
+            <div class="detail-value">✅ Eligible</div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-label">Duration</div>
+            <div class="detail-value">3 Months</div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-label">Start Date</div>
+            <div class="detail-value">Immediate</div>
+          </div>
+        </div>
+
+        <div class="card-accommodation">
+          <div class="accomm-icon">🏠</div>
+          <div class="accomm-text">
+            <div class="accomm-title">Accommodation Included</div>
+            <div class="accomm-sub">Single Room · 4 Photos Verified · 2km from farm</div>
+          </div>
+          <div class="accomm-badge">FREE</div>
+        </div>
+
+        <button class="card-apply-btn">Apply Now →</button>
+      </div>
+
+      <div class="float-card float-card-1">
+        🟢 <span>Ready to Work · 38 Workers Nearby</span>
+      </div>
+      <div class="float-card float-card-2">
+        🤖 <span>AI Match Score: 94%</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTALS SECTION -->
+<section class="portals" id="portals">
+  <div class="section-label">— Choose Your Portal</div>
+  <h2 class="section-title">Built for Every<br>Side of AgriWork</h2>
+  <p class="section-sub">Three dedicated entry points — each tailored with tools specific to your role in Australia's agricultural workforce.</p>
+
+  <div class="portals-grid">
+    <!-- Employer -->
+    <div class="portal-card portal-employer">
+      <span class="portal-icon">🏡</span>
+      <div class="portal-name">Employer Hub</div>
+      <div class="portal-desc">For farm owners and agricultural businesses. Post jobs, verify workers, manage accommodation and run your entire hiring pipeline.</div>
+      <ul class="portal-features">
+        <li><span class="feat-check">✓</span> ABN Verification & Farm Profile</li>
+        <li><span class="feat-check">✓</span> Visa-Filtered Job Posting</li>
+        <li><span class="feat-check">✓</span> AI Worker Matching</li>
+        <li><span class="feat-check">✓</span> In-App Video Interviews</li>
+        <li><span class="feat-check">✓</span> Farm Share System</li>
+        <li><span class="feat-check">✓</span> Workers Near Me (GPS)</li>
+      </ul>
+      <button class="portal-btn" onclick="location.href='/login.html'">Register Your Farm →</button>
+    </div>
+
+    <!-- Internal Worker -->
+    <div class="portal-card portal-worker">
+      <span class="portal-icon">👷</span>
+      <div class="portal-name">Workers in Australia</div>
+      <div class="portal-desc">Already in Australia? Build your profile, upload your VEVO, set your availability and get matched to nearby farm jobs instantly.</div>
+      <ul class="portal-features">
+        <li><span class="feat-check">✓</span> Professional Farm Profile</li>
+        <li><span class="feat-check">✓</span> VEVO Visa Verification</li>
+        <li><span class="feat-check">✓</span> 88-Day Eligibility Tracking</li>
+        <li><span class="feat-check">✓</span> Location-Based Job Alerts</li>
+        <li><span class="feat-check">✓</span> Availability Status Lights</li>
+        <li><span class="feat-check">✓</span> Rating & Contract History</li>
+      </ul>
+      <button class="portal-btn" onclick="location.href='/login.html'">Create Worker Profile →</button>
+    </div>
+
+    <!-- Overseas -->
+    <div class="portal-card portal-overseas">
+      <span class="portal-icon">✈️</span>
+      <div class="portal-name">Overseas Applicants</div>
+      <div class="portal-desc">Applying from outside Australia? Submit your documents for AI-powered screening before your profile goes live to employers.</div>
+      <ul class="portal-features">
+        <li><span class="feat-check">✓</span> Passport Upload & Verification</li>
+        <li><span class="feat-check">✓</span> English Test (IELTS / PTE)</li>
+        <li><span class="feat-check">✓</span> Agriculture Degree Required</li>
+        <li><span class="feat-check">✓</span> AI Pre-Screening Engine</li>
+        <li><span class="feat-check">✓</span> Experience Certificate Review</li>
+        <li><span class="feat-check">✓</span> Profile Activated on Approval</li>
+      </ul>
+      <button class="portal-btn" onclick="location.href='/pages/agrihire-visa-overseas.html'">Apply from Overseas →</button>
+    </div>
+  </div>
+</section>
+
+<!-- AI SECTION -->
+<section class="ai-section" id="ai">
+  <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:40px;">
+    <div style="max-width:500px;">
+      <div class="section-label" style="color:var(--grass)">— AI Intelligence</div>
+      <h2 class="section-title" style="color:var(--text)">Smarter Hiring.<br>Fewer Surprises.</h2>
+      <p class="section-sub" style="color:var(--subtext)">Our AI engine handles visa verification, skill matching and worker discovery — so you hire right the first time.</p>
+    </div>
+  </div>
+
+  <div class="ai-grid">
+    <div>
+      <div class="ai-feature-list">
+        <div class="ai-feature">
+          <div class="ai-feature-icon" style="background:rgba(44,24,16,0.07)">🛡️</div>
+          <div class="ai-feature-content">
+            <div class="ai-feature-name">AI Visa Guard (VEVO)</div>
+            <div class="ai-feature-desc">OCR reads VEVO documents to extract visa subclass, expiry, work conditions and hour limits — auto-flagging mismatches before you hire.</div>
+          </div>
+        </div>
+        <div class="ai-feature">
+          <div class="ai-feature-icon" style="background:rgba(74,124,89,0.08)">🧠</div>
+          <div class="ai-feature-content">
+            <div class="ai-feature-name">Smart Match Engine</div>
+            <div class="ai-feature-desc">Weighted scoring across visa compatibility (30%), technical skills (35%), experience (15%), location (10%) and employer preferences (10%).</div>
+          </div>
+        </div>
+        <div class="ai-feature">
+          <div class="ai-feature-icon" style="background:rgba(212,168,83,0.1)">🔔</div>
+          <div class="ai-feature-content">
+            <div class="ai-feature-name">Smart Alerts System</div>
+            <div class="ai-feature-desc">Auto alerts when visas expire within 60 days, when a worker applies to a mismatched role, or when hour limits are about to be exceeded.</div>
+          </div>
+        </div>
+        <div class="ai-feature">
+          <div class="ai-feature-icon" style="background:rgba(91,138,207,0.08)">📄</div>
+          <div class="ai-feature-content">
+            <div class="ai-feature-name">NLP CV Parser</div>
+            <div class="ai-feature-desc">Automatically extracts skills, certifications, experience history and agricultural specialisations from uploaded CVs and certificates.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="ai-visual">
+        <div class="ai-visual-title">🤖 AI Match Score Breakdown</div>
+
+        <div class="match-score-bar">
+          <div class="match-row">
+            <div class="match-label">Technical Skills</div>
+            <div class="match-bar-wrap">
+              <div class="match-bar" style="width:92%; background:linear-gradient(90deg, var(--grass), #5A9B6A);"></div>
+            </div>
+            <div class="match-pct">35%</div>
+          </div>
+          <div class="match-row">
+            <div class="match-label">Visa Match</div>
+            <div class="match-bar-wrap">
+              <div class="match-bar" style="width:100%; background:linear-gradient(90deg, var(--wheat), #E8B945);"></div>
+            </div>
+            <div class="match-pct">30%</div>
+          </div>
+          <div class="match-row">
+            <div class="match-label">Experience</div>
+            <div class="match-bar-wrap">
+              <div class="match-bar" style="width:80%; background:linear-gradient(90deg, #7B9ED4, #5B8ACF);"></div>
+            </div>
+            <div class="match-pct">15%</div>
+          </div>
+          <div class="match-row">
+            <div class="match-label">Location</div>
+            <div class="match-bar-wrap">
+              <div class="match-bar" style="width:70%; background:linear-gradient(90deg, #C89870, #A07850);"></div>
+            </div>
+            <div class="match-pct">10%</div>
+          </div>
+          <div class="match-row">
+            <div class="match-label">Employer Pref.</div>
+            <div class="match-bar-wrap">
+              <div class="match-bar" style="width:90%; background:linear-gradient(90deg, #C880A0, #A06080);"></div>
+            </div>
+            <div class="match-pct">10%</div>
+          </div>
+        </div>
+
+        <div class="total-score">
+          <div class="total-score-label">OVERALL MATCH SCORE</div>
+          <div class="total-score-num">94%</div>
+        </div>
+
+        <div class="visa-panel" style="margin-top:20px;">
+          <div class="visa-panel-header">
+            <span>🛡 Visa Guard Analysis</span>
+            <span style="color:var(--grass); font-size:11px; font-weight:700;">CLEARED</span>
+          </div>
+          <div class="visa-row">
+            <span class="visa-row-label">Visa Subclass</span>
+            <span class="visa-row-value">417 (Working Holiday)</span>
+          </div>
+          <div class="visa-row">
+            <span class="visa-row-label">Expiry Date</span>
+            <span class="visa-row-value">12 Feb 2026</span>
+          </div>
+          <div class="visa-row">
+            <span class="visa-row-label">88 Days Eligible</span>
+            <span class="visa-status-badge status-green">✓ YES</span>
+          </div>
+          <div class="visa-row">
+            <span class="visa-row-label">Work Hours</span>
+            <span class="visa-status-badge status-green">Unlimited</span>
+          </div>
+          <div class="visa-row">
+            <span class="visa-row-label">Expiry Alert</span>
+            <span class="visa-status-badge status-yellow">⚠ 60 Days</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACCOMMODATION SECTION -->
+<section class="accomm-section" id="accommodation">
+  <div class="section-label" style="color:var(--sage)">— Accommodation Hub</div>
+  <h2 class="section-title" style="color:var(--text)">No More Housing<br>Surprises.</h2>
+  <p class="section-sub" style="color:var(--subtext); margin-bottom:0;">Every job listing includes AI-verified accommodation photos, cost details and room types — so workers know exactly what they're walking into.</p>
+
+  <div class="accomm-showcase">
+    <div class="accomm-card-main">
+      <div class="accomm-photos-grid">
+        <div class="accomm-photo">
+          🛏️
+          <div class="accomm-photo-label">Bedroom</div>
+        </div>
+        <div class="accomm-photo">
+          🍳
+          <div class="accomm-photo-label">Kitchen</div>
+        </div>
+        <div class="accomm-photo">
+          🚿
+          <div class="accomm-photo-label">Bathroom</div>
+        </div>
+        <div class="accomm-photo">
+          🛋️
+          <div class="accomm-photo-label">Living Area</div>
+        </div>
+      </div>
+      <div class="accomm-info">
+        <div class="accomm-info-row">
+          <div class="accomm-info-title">Greenfield Farm Stay</div>
+          <div class="accomm-info-price">FREE</div>
+        </div>
+        <div class="accomm-chips">
+          <div class="accomm-chip">🏠 Single Room</div>
+          <div class="accomm-chip">👥 3 Residents</div>
+          <div class="accomm-chip">📶 WiFi Included</div>
+          <div class="accomm-chip">❄️ Heating/Cooling</div>
+          <div class="accomm-chip">🏭 2km to Farm</div>
+        </div>
+        <div class="ai-verified-stamp">
+          🤖 AI Photo Verified — No duplicates, all originals, minimum quality met
+        </div>
+      </div>
+    </div>
+
+    <div class="accomm-features">
+      <div class="accomm-feat">
+        <div class="accomm-feat-icon">📸</div>
+        <div>
+          <div class="accomm-feat-title">4 Mandatory Photos Required</div>
+          <div class="accomm-feat-desc">Bedroom, Kitchen, Bathroom & Living Area. AI checks for duplicates, internet copies and minimum quality standards before listing goes live.</div>
+        </div>
+      </div>
+      <div class="accomm-feat">
+        <div class="accomm-feat-icon">💲</div>
+        <div>
+          <div class="accomm-feat-title">Transparent Payment Options</div>
+          <div class="accomm-feat-desc">Free, salary deduction, weekly rent or external rental — all disclosed upfront on every job listing so there are no surprises at arrival.</div>
+        </div>
+      </div>
+      <div class="accomm-feat">
+        <div class="accomm-feat-icon">🛡️</div>
+        <div>
+          <div class="accomm-feat-title">Dispute Protection Built In</div>
+          <div class="accomm-feat-desc">Accommodation terms are part of the contract record. Any mismatch between listed and actual conditions can be flagged and escalated through the platform.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEARBY WORKERS SECTION -->
+<section class="nearby-section" id="workers">
+  <div class="section-label" style="color:var(--sage)">— GPS Worker Discovery</div>
+  <h2 class="section-title" style="color:var(--text)">Workers Near<br>Your Farm, Now.</h2>
+  <p class="section-sub" style="color:var(--subtext); margin-bottom:0;">Search by radius — 50, 100, 200km — and see real-time availability status for every worker in your area. Filter by visa type, skills and rating.</p>
+
+  <div class="nearby-map-mockup">
+    <div class="map-header">
+      <div class="map-title">📍 Workers Available Near Me — Warragul, VIC</div>
+      <div class="map-filters">
+        <button class="map-filter-btn active">50 km</button>
+        <button class="map-filter-btn">100 km</button>
+        <button class="map-filter-btn">200 km</button>
+        <button class="map-filter-btn">Custom</button>
+      </div>
+    </div>
+
+    <div class="map-body">
+      <div class="map-visual">
+        <!-- Farm pin -->
+        <div class="map-pin" style="top:45%; left:45%;">
+          <div class="map-pin-dot pin-farm">🏡</div>
+          <div class="map-pin-label">Your Farm</div>
+        </div>
+        <!-- Worker pins -->
+        <div class="map-pin" style="top:30%; left:55%;">
+          <div class="map-pin-dot pin-available">👷</div>
+          <div class="map-pin-label">Alex T. — 18km</div>
+        </div>
+        <div class="map-pin" style="top:60%; left:35%;">
+          <div class="map-pin-dot pin-available">👷</div>
+          <div class="map-pin-label">Priya S. — 34km</div>
+        </div>
+        <div class="map-pin" style="top:25%; left:30%;">
+          <div class="map-pin-dot pin-open">👷</div>
+          <div class="map-pin-label">Marco L. — 41km</div>
+        </div>
+        <div class="map-pin" style="top:65%; left:65%;">
+          <div class="map-pin-dot pin-closed">👷</div>
+          <div class="map-pin-label">Sam W. — 47km</div>
+        </div>
+        <div class="map-pin" style="top:40%; left:70%;">
+          <div class="map-pin-dot pin-available">👷</div>
+          <div class="map-pin-label">Chen J. — 22km</div>
+        </div>
+
+        <!-- Legend -->
+        <div style="position:absolute; bottom:16px; left:16px; background:white; border:1px solid rgba(0,0,0,0.08); border-radius:10px; padding:10px 14px; font-size:11px; display:flex; gap:16px;">
+          <span style="display:flex;align-items:center;gap:6px;"><span style="width:10px;height:10px;background:#27AE60;border-radius:50%;display:inline-block;"></span>Ready to Work</span>
+          <span style="display:flex;align-items:center;gap:6px;"><span style="width:10px;height:10px;background:#F39C12;border-radius:50%;display:inline-block;"></span>Open to Relocate</span>
+          <span style="display:flex;align-items:center;gap:6px;"><span style="width:10px;height:10px;background:#E74C3C;border-radius:50%;display:inline-block;"></span>Not Available</span>
+        </div>
+      </div>
+
+      <div class="map-sidebar">
+        <div class="sidebar-header">Top 5 Matches Nearby</div>
+
+        <div class="worker-mini-card">
+          <div class="worker-mini-header">
+            <div class="worker-mini-name">Alex Thompson</div>
+            <div class="worker-mini-dist">18 km away</div>
+          </div>
+          <div class="worker-mini-role">Dairy Hand · 4 yrs exp · ⭐ 4.9</div>
+          <div class="worker-mini-tags">
+            <span class="worker-mini-tag avail-green">🟢 Ready</span>
+            <span class="worker-mini-tag" style="background:rgba(44,24,16,0.07);color:var(--soil);">417 WHV</span>
+            <span class="worker-mini-tag" style="background:rgba(74,124,89,0.1);color:var(--grass);">88d ✓</span>
+          </div>
+        </div>
+
+        <div class="worker-mini-card">
+          <div class="worker-mini-header">
+            <div class="worker-mini-name">Priya Sharma</div>
+            <div class="worker-mini-dist">34 km away</div>
+          </div>
+          <div class="worker-mini-role">Farm Manager · 7 yrs exp · ⭐ 4.8</div>
+          <div class="worker-mini-tags">
+            <span class="worker-mini-tag avail-green">🟢 Ready</span>
+            <span class="worker-mini-tag" style="background:rgba(44,24,16,0.07);color:var(--soil);">482 TSS</span>
+          </div>
+        </div>
+
+        <div class="worker-mini-card">
+          <div class="worker-mini-header">
+            <div class="worker-mini-name">Chen Jian</div>
+            <div class="worker-mini-dist">22 km away</div>
+          </div>
+          <div class="worker-mini-role">Livestock Worker · 3 yrs exp · ⭐ 4.7</div>
+          <div class="worker-mini-tags">
+            <span class="worker-mini-tag avail-green">🟢 Ready</span>
+            <span class="worker-mini-tag" style="background:rgba(44,24,16,0.07);color:var(--soil);">417 WHV</span>
+            <span class="worker-mini-tag" style="background:rgba(74,124,89,0.1);color:var(--grass);">88d ✓</span>
+          </div>
+        </div>
+
+        <div class="worker-mini-card">
+          <div class="worker-mini-header">
+            <div class="worker-mini-name">Marco Luca</div>
+            <div class="worker-mini-dist">41 km away</div>
+          </div>
+          <div class="worker-mini-role">Crop Worker · 5 yrs exp · ⭐ 4.6</div>
+          <div class="worker-mini-tags">
+            <span class="worker-mini-tag avail-yellow">🟡 Open</span>
+            <span class="worker-mini-tag" style="background:rgba(44,24,16,0.07);color:var(--soil);">462 GTV</span>
+          </div>
+        </div>
+
+        <div class="worker-mini-card">
+          <div class="worker-mini-header">
+            <div class="worker-mini-name">Sam Wilson</div>
+            <div class="worker-mini-dist">47 km away</div>
+          </div>
+          <div class="worker-mini-role">Horticulture Tech · 2 yrs exp · ⭐ 4.5</div>
+          <div class="worker-mini-tags">
+            <span class="worker-mini-tag avail-red">🔴 Unavail.</span>
+            <span class="worker-mini-tag" style="background:rgba(44,24,16,0.07);color:var(--soil);">417 WHV</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing-section" id="pricing">
+  <div class="section-label" style="color:var(--sage)">— Employer Pricing</div>
+  <h2 class="section-title" style="color:var(--text)">Simple. Transparent.<br>No Hidden Fees.</h2>
+
+  <div class="pricing-grid">
+    <div class="pricing-card">
+      <div class="pricing-plan">Single Post</div>
+      <div class="pricing-price">$99</div>
+      <div class="pricing-period">one-time payment</div>
+      <div class="pricing-desc">Perfect for seasonal or one-off hiring needs.</div>
+      <ul class="pricing-features">
+        <li><span class="check-icon">✓</span> 1 Active Job Listing</li>
+        <li><span class="check-icon">✓</span> AI Visa Matching</li>
+        <li><span class="check-icon">✓</span> Accommodation Hub</li>
+        <li><span class="check-icon">✓</span> Basic Applicant Review</li>
+        <li><span class="check-icon">✓</span> 30-day Listing Duration</li>
+      </ul>
+      <button class="pricing-btn">Get Started</button>
+    </div>
+
+    <div class="pricing-card featured">
+      <div class="featured-badge">Most Popular</div>
+      <div class="pricing-plan">Monthly Unlimited</div>
+      <div class="pricing-price">$499</div>
+      <div class="pricing-period">per month · cancel anytime</div>
+      <div class="pricing-desc">For farms with ongoing hiring needs throughout the season.</div>
+      <ul class="pricing-features">
+        <li><span class="check-icon">✓</span> Unlimited Job Listings</li>
+        <li><span class="check-icon">✓</span> Full AI Matching Engine</li>
+        <li><span class="check-icon">✓</span> Workers Near Me (GPS)</li>
+        <li><span class="check-icon">✓</span> In-App Video Interviews</li>
+        <li><span class="check-icon">✓</span> Farm Share System</li>
+        <li><span class="check-icon">✓</span> Verified Badge</li>
+        <li><span class="check-icon">✓</span> Priority Support</li>
+      </ul>
+      <button class="pricing-btn">Start Free Trial</button>
+    </div>
+
+    <div class="pricing-card">
+      <div class="pricing-plan">Enterprise</div>
+      <div class="pricing-price" style="font-size:36px;">Custom</div>
+      <div class="pricing-period">contact for pricing</div>
+      <div class="pricing-desc">For agribusiness groups, co-ops and regional employers with multiple properties.</div>
+      <ul class="pricing-features">
+        <li><span class="check-icon">✓</span> Multi-Property Management</li>
+        <li><span class="check-icon">✓</span> Dedicated Account Manager</li>
+        <li><span class="check-icon">✓</span> Custom Reporting & Analytics</li>
+        <li><span class="check-icon">✓</span> Overseas Screening Pipeline</li>
+        <li><span class="check-icon">✓</span> API Integration Available</li>
+        <li><span class="check-icon">✓</span> SLA Support</li>
+      </ul>
+      <button class="pricing-btn">Contact Sales</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand-name">Agri<span>Hire</span> Australia</div>
+      <div class="footer-tagline">Know the Visa. Know the Skill.</div>
+      <div class="footer-desc">Australia's only recruitment platform built exclusively for agricultural, livestock and dairy industries. AI-powered. Visa-verified. Built for the regions.</div>
+    </div>
+    <div>
+      <div class="footer-col-title">Platform</div>
+      <ul class="footer-links">
+        <li><a href="/pages/agrihire-employer-dashboard.html">Employer Hub</a></li>
+        <li><a href="/pages/agrihire-worker-profile.html">Worker Portal</a></li>
+        <li><a href="/pages/agrihire-visa-overseas.html">Overseas Hub</a></li>
+        <li><a href="/pages/agrihire-workers-near-me.html">Farm Share</a></li>
+        <li><a href="/pages/agrihire-worker-search.html">AI Matching</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Resources</div>
+      <ul class="footer-links">
+        <li><a href="/pages/agrihire-visa-database.html">Visa Guide</a></li>
+        <li><a href="/pages/agrihire-visa-system.html">88 Day Tracker</a></li>
+        <li><a href="/pages/agrihire-visa-database.html">Blog</a></li>
+        <li><a href="/support.html">Help Centre</a></li>
+        <li><a href="/setup.html">API Docs</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Company</div>
+      <ul class="footer-links">
+        <li><a href="/pages/agrihire-pricing.html">About Us</a></li>
+        <li><a href="/pages/agrihire-pricing.html">Pricing</a></li>
+        <li><a href="/support.html">Contact</a></li>
+        <li><a href="/support.html">Careers</a></li>
+        <li><a href="/support.html">Media Kit</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 AgriHire Australia Pty Ltd. All rights reserved. ABN pending.</div>
+    <div class="footer-legal">
+      <a href="/pages/agrihire-registration.html">Privacy Policy</a>
+      <a href="/pages/agrihire-registration.html">Terms of Service</a>
+      <a href="/pages/agrihire-visa-database.html">Visa Disclaimer</a>
+      <a href="/pages/agrihire-registration.html">Cookie Policy</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Map filter buttons
+  document.querySelectorAll('.map-filter-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.map-filter-btn').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+
+  // Animate match bars on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.querySelectorAll('.match-bar').forEach(bar => {
+          const w = bar.style.width;
+          bar.style.width = '0%';
+          setTimeout(() => { bar.style.width = w; }, 100);
+        });
+      }
+    });
+  }, { threshold: 0.3 });
+
+  document.querySelectorAll('.ai-visual').forEach(el => observer.observe(el));
+
+  // Smooth scroll for nav links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const id = a.getAttribute('href').slice(1);
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  // Nav shadow on scroll
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    if (window.scrollY > 20) {
+      nav.style.boxShadow = '0 2px 20px rgba(44,24,16,0.08)';
+    } else {
+      nav.style.boxShadow = 'none';
+    }
+  });
+</script>
+
+</body>
+</html>

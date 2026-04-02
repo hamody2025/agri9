@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>AgriHire — Sign In</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0D1B2E;--navy2:#132338;
+  --agri:#4A9B3F;--agri2:#3A8A2F;--agribg:rgba(74,155,63,.1);
+  --gold:#D4A843;--goldbg:rgba(212,168,83,.1);
+  --red:#E74C3C;--redbg:rgba(231,76,60,.08);
+  --blue:#2563EB;--bluebg:rgba(37,99,235,.08);
+  --mist:#EEF2EC;--border:rgba(74,155,63,.14);--border2:rgba(74,155,63,.28);
+  --text:#0D1B2E;--sub:#5A7A6A;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans',sans-serif;background:var(--navy);min-height:100vh;
+  display:flex;align-items:stretch;}
+
+/* ── SPLIT LAYOUT ── */
+.split{display:grid;grid-template-columns:1fr 1fr;min-height:100vh;width:100%;}
+@media(max-width:780px){.split{grid-template-columns:1fr;}}
+
+/* LEFT PANEL */
+.left{
+  background:linear-gradient(160deg,var(--navy) 0%,#0F2A1A 100%);
+  display:flex;flex-direction:column;justify-content:center;
+  padding:48px 52px;position:relative;overflow:hidden;
+}
+@media(max-width:780px){.left{display:none;}}
+.left::before{content:'';position:absolute;width:400px;height:400px;
+  border-radius:50%;background:rgba(74,155,63,.07);top:-80px;right:-80px;}
+.left::after{content:'';position:absolute;width:280px;height:280px;
+  border-radius:50%;background:rgba(212,168,83,.05);bottom:60px;left:-60px;}
+.lp-logo{font-family:'Playfair Display',serif;font-size:24px;font-weight:900;
+  color:#fff;margin-bottom:52px;position:relative;}
+.lp-logo span{color:var(--gold);}
+.lp-tagline{font-family:'Playfair Display',serif;font-size:34px;font-weight:900;
+  color:#fff;line-height:1.15;margin-bottom:16px;position:relative;}
+.lp-tagline em{font-style:italic;color:var(--gold);}
+.lp-sub{font-size:15px;color:rgba(255,255,255,.4);margin-bottom:40px;
+  line-height:1.65;position:relative;max-width:360px;}
+.feat{display:flex;align-items:center;gap:12px;margin-bottom:14px;position:relative;}
+.feat-icon{width:36px;height:36px;border-radius:10px;background:rgba(74,155,63,.15);
+  border:1px solid rgba(74,155,63,.2);display:flex;align-items:center;
+  justify-content:center;font-size:16px;flex-shrink:0;}
+.feat-txt{font-size:13px;color:rgba(255,255,255,.55);line-height:1.45;}
+.feat-txt strong{color:rgba(255,255,255,.85);font-weight:700;}
+
+/* RIGHT PANEL */
+.right{background:#fff;display:flex;flex-direction:column;
+  justify-content:center;padding:40px 44px;overflow-y:auto;}
+@media(max-width:780px){.right{padding:32px 24px;min-height:100vh;background:var(--navy);}}
+
+/* Mobile logo */
+.mob-logo{display:none;font-family:'Playfair Display',serif;font-size:22px;
+  font-weight:900;color:#fff;margin-bottom:28px;text-align:center;}
+.mob-logo span{color:var(--gold);}
+@media(max-width:780px){.mob-logo{display:block;}}
+
+/* ── ROLE SELECTOR ── */
+.role-wrap{margin-bottom:22px;}
+.role-lbl{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;
+  color:var(--sub);margin-bottom:8px;}
+@media(max-width:780px){.role-lbl{color:rgba(255,255,255,.4);}}
+.role-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.role-card{border:2px solid var(--border);border-radius:12px;padding:14px 12px;
+  cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:10px;
+  background:#F8FAF7;}
+@media(max-width:780px){.role-card{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1);}}
+.role-card:hover{border-color:var(--agri);}
+.role-card.w-on{background:var(--agribg);border-color:var(--agri);}
+.role-card.e-on{background:var(--goldbg);border-color:var(--gold);}
+.rc-icon{font-size:22px;flex-shrink:0;}
+.rc-title{font-size:13px;font-weight:800;color:var(--text);}
+@media(max-width:780px){.rc-title{color:#fff;}}
+.rc-sub{font-size:10px;color:var(--sub);}
+@media(max-width:780px){.rc-sub{color:rgba(255,255,255,.4);}}
+.rc-check{width:18px;height:18px;border-radius:50%;border:2px solid var(--border);
+  display:flex;align-items:center;justify-content:center;font-size:10px;
+  margin-left:auto;flex-shrink:0;opacity:0;transition:all .2s;}
+.role-card.w-on .rc-check{opacity:1;background:var(--agri);color:#fff;border-color:var(--agri);}
+.role-card.e-on .rc-check{opacity:1;background:var(--gold);color:var(--navy);border-color:var(--gold);}
+
+/* ── TABS ── */
+.tabs{display:flex;gap:0;background:var(--mist);border-radius:10px;padding:3px;
+  margin-bottom:20px;}
+@media(max-width:780px){.tabs{background:rgba(255,255,255,.08);}}
+.tab{flex:1;padding:8px;border-radius:8px;text-align:center;cursor:pointer;
+  font-size:13px;font-weight:700;color:var(--sub);transition:all .18s;}
+@media(max-width:780px){.tab{color:rgba(255,255,255,.4);}}
+.tab.on{background:#fff;color:var(--text);box-shadow:0 2px 8px rgba(13,27,46,.09);}
+@media(max-width:780px){.tab.on{background:rgba(255,255,255,.15);color:#fff;}}
+.tab.on-emp{background:var(--gold);color:var(--navy);}
+
+/* ── FORM FIELDS ── */
+.fg{margin-bottom:14px;}
+.fl{display:block;font-size:10px;font-weight:800;text-transform:uppercase;
+  letter-spacing:.08em;color:var(--sub);margin-bottom:5px;}
+@media(max-width:780px){.fl{color:rgba(255,255,255,.45);}}
+.fi{width:100%;padding:11px 14px;background:#F8FAF7;border:1.5px solid var(--border);
+  border-radius:10px;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--text);
+  outline:none;transition:all .2s;}
+.fi:focus{border-color:var(--agri);background:#fff;box-shadow:0 0 0 3px rgba(74,155,63,.08);}
+.fi.gold:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,168,83,.1);}
+@media(max-width:780px){
+  .fi{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.15);color:#fff;}
+  .fi::placeholder{color:rgba(255,255,255,.3);}
+  .fi:focus{background:rgba(255,255,255,.14);border-color:var(--agri);}
+}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+@media(max-width:480px){.row2{grid-template-columns:1fr;}}
+.pw-wrap{position:relative;}
+.pw-eye{position:absolute;right:10px;top:50%;transform:translateY(-50%);
+  background:none;border:none;cursor:pointer;font-size:16px;padding:4px;}
+
+/* Phone flag+input */
+.phone-row{display:flex;align-items:center;border:1.5px solid var(--border);
+  border-radius:10px;overflow:hidden;background:#F8FAF7;transition:all .2s;}
+@media(max-width:780px){.phone-row{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.15);}}
+.phone-row:focus-within{border-color:var(--agri);background:#fff;box-shadow:0 0 0 3px rgba(74,155,63,.08);}
+@media(max-width:780px){.phone-row:focus-within{background:rgba(255,255,255,.14);}}
+.phone-prefix{padding:11px 12px 11px 14px;font-size:13px;font-weight:800;
+  color:var(--agri);background:rgba(74,155,63,.07);border-right:1px solid var(--border);
+  white-space:nowrap;flex-shrink:0;}
+.phone-inp{flex:1;padding:11px 14px;background:none;border:none;outline:none;
+  font-family:'DM Sans',sans-serif;font-size:14px;color:var(--text);}
+@media(max-width:780px){.phone-inp{color:#fff;}}
+.phone-inp::placeholder{color:#A0B8A0;}
+
+/* ── OTP STEP ── */
+.otp-step{display:none;}
+.otp-step.show{display:block;animation:fadeUp .25s ease;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.otp-method-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px;}
+.otp-method{border:2px solid var(--border);border-radius:11px;padding:13px 12px;
+  cursor:pointer;transition:all .2s;text-align:center;background:#F8FAF7;}
+@media(max-width:780px){.otp-method{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1);}}
+.otp-method:hover{border-color:var(--agri);}
+.otp-method.sel{background:var(--agribg);border-color:var(--agri);}
+@media(max-width:780px){.otp-method.sel{background:rgba(74,155,63,.15);}}
+.otp-method.emp-sel{background:var(--goldbg);border-color:var(--gold);}
+.otp-m-icon{font-size:24px;margin-bottom:6px;}
+.otp-m-title{font-size:13px;font-weight:800;color:var(--text);}
+@media(max-width:780px){.otp-m-title{color:#fff;}}
+.otp-m-sub{font-size:10px;color:var(--sub);margin-top:2px;}
+@media(max-width:780px){.otp-m-sub{color:rgba(255,255,255,.35);}}
+
+/* OTP where sent info */
+.otp-sent-info{background:var(--agribg);border:1px solid var(--border2);
+  border-radius:11px;padding:14px 16px;margin-bottom:18px;
+  display:flex;align-items:center;gap:11px;}
+@media(max-width:780px){.otp-sent-info{background:rgba(74,155,63,.15);}}
+.osi-icon{font-size:24px;flex-shrink:0;}
+.osi-title{font-size:13px;font-weight:800;color:var(--agri);}
+.osi-sub{font-size:12px;color:var(--sub);margin-top:2px;}
+@media(max-width:780px){.osi-sub{color:rgba(255,255,255,.45);}}
+
+/* 6-cell OTP input */
+.otp-cells{display:flex;gap:8px;justify-content:center;margin-bottom:16px;}
+.otp-cell{width:48px;height:56px;border:2px solid var(--border);border-radius:12px;
+  text-align:center;font-size:22px;font-weight:900;font-family:'Space Mono',monospace;
+  color:var(--text);background:#F8FAF7;outline:none;transition:all .2s;}
+@media(max-width:480px){.otp-cell{width:42px;height:50px;font-size:18px;}}
+@media(max-width:780px){.otp-cell{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#fff;}}
+.otp-cell:focus{border-color:var(--agri);background:#fff;box-shadow:0 0 0 3px rgba(74,155,63,.1);}
+@media(max-width:780px){.otp-cell:focus{background:rgba(255,255,255,.14);}}
+.otp-cell.filled{border-color:var(--agri);}
+
+.otp-timer{text-align:center;font-size:12px;color:var(--sub);margin-bottom:12px;}
+@media(max-width:780px){.otp-timer{color:rgba(255,255,255,.35);}}
+.otp-timer span{font-family:'Space Mono',monospace;font-weight:700;color:var(--agri);}
+.otp-resend{font-weight:700;cursor:pointer;color:var(--agri);}
+
+/* ── SUBMIT BUTTONS ── */
+.btn{width:100%;padding:13px;border-radius:11px;font-family:'DM Sans',sans-serif;
+  font-size:15px;font-weight:900;cursor:pointer;border:none;transition:all .22s;
+  display:flex;align-items:center;justify-content:center;gap:8px;margin-top:4px;}
+.btn-green{background:var(--agri);color:#fff;box-shadow:0 4px 14px rgba(74,155,63,.25);}
+.btn-green:hover{background:var(--agri2);}
+.btn-gold{background:var(--gold);color:var(--navy);}
+.btn-gold:hover{background:#B8912B;}
+.btn:disabled{opacity:.5;cursor:not-allowed;}
+.btn-sp{width:15px;height:15px;border-radius:50%;border:2px solid rgba(255,255,255,.3);
+  border-top-color:#fff;animation:spin .6s linear infinite;display:none;}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ── MSG BOX ── */
+.msg{padding:11px 14px;border-radius:10px;font-size:13px;font-weight:700;
+  margin-bottom:14px;display:none;line-height:1.5;}
+.msg.ok{background:rgba(74,155,63,.1);border:1px solid rgba(74,155,63,.25);
+  color:#2E7D32;display:block;}
+.msg.err{background:var(--redbg);border:1px solid rgba(231,76,60,.2);
+  color:var(--red);display:block;}
+@media(max-width:780px){
+  .msg.ok{background:rgba(74,155,63,.2);}
+  .msg.err{background:rgba(231,76,60,.15);}
+}
+
+/* ── BACK LINK ── */
+.back-link{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:700;
+  color:var(--sub);cursor:pointer;margin-bottom:18px;transition:color .15s;}
+.back-link:hover{color:var(--agri);}
+@media(max-width:780px){.back-link{color:rgba(255,255,255,.4);}}
+
+/* ── FORGOT ── */
+.forgot{font-size:12px;font-weight:700;color:var(--agri);cursor:pointer;
+  display:block;text-align:right;margin-top:-8px;margin-bottom:14px;}
+
+/* ── TERMS ── */
+.terms{font-size:12px;color:var(--sub);text-align:center;margin-top:14px;line-height:1.6;}
+@media(max-width:780px){.terms{color:rgba(255,255,255,.35);}}
+.terms a,.terms span{color:var(--agri);cursor:pointer;text-decoration:none;font-weight:700;}
+
+/* ── STRENGTH BAR ── */
+.pw-str{margin-top:6px;display:none;}
+.ps-bar{height:4px;background:#E0EAD8;border-radius:2px;overflow:hidden;}
+.ps-fill{height:4px;border-radius:2px;transition:all .3s;width:0;}
+.ps-txt{font-size:11px;margin-top:4px;font-weight:700;}
+
+/* ── OVERLAY ── */
+.overlay{position:fixed;inset:0;background:rgba(13,27,46,.75);
+  backdrop-filter:blur(6px);z-index:999;display:none;
+  align-items:center;justify-content:center;flex-direction:column;gap:14px;}
+.overlay.on{display:flex;}
+.ov-ring{width:46px;height:46px;border-radius:50%;
+  border:3px solid rgba(74,155,63,.2);border-top-color:var(--agri);
+  animation:spin .7s linear infinite;}
+.ov-txt{font-size:14px;font-weight:700;color:rgba(255,255,255,.5);}
+
+/* ── LOCATION AUTOCOMPLETE ── */
+.loc-wrap{position:relative;}
+.loc-row{display:flex;gap:0;}
+.loc-row .fi{border-radius:10px 0 0 10px;border-right:none;}
+.loc-gps{padding:11px 13px;background:#F8FAF7;border:1.5px solid var(--border);
+  border-radius:0 10px 10px 0;cursor:pointer;font-size:17px;transition:all .2s;
+  border-left:1px solid var(--border);}
+@media(max-width:780px){.loc-gps{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.15);}}
+.loc-gps:hover{background:var(--agribg);border-color:var(--agri);}
+.ac-list{position:absolute;top:calc(100% + 2px);left:0;right:0;z-index:300;
+  background:#fff;border:1.5px solid var(--agri);border-radius:11px;
+  box-shadow:0 8px 30px rgba(13,27,46,.15);max-height:220px;overflow-y:auto;display:none;}
+.ac-list.show{display:block;animation:dropIn .14s ease;}
+@keyframes dropIn{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
+.ac-item{display:flex;align-items:center;gap:9px;padding:10px 13px;
+  cursor:pointer;border-bottom:1px solid #F0F4EE;transition:background .14s;}
+.ac-item:last-child{border-bottom:none;}
+.ac-item:hover,.ac-item.active{background:var(--agribg);}
+.aci-s{font-size:12px;font-weight:700;color:var(--text);}
+.aci-st{font-size:10px;color:var(--sub);}
+.aci-pc{font-family:'Space Mono',monospace;font-size:10px;color:var(--agri);margin-left:auto;}
+.loc-filled{display:grid;grid-template-columns:1fr auto auto;gap:8px;margin-top:8px;}
+.loc-fi{padding:8px 11px;border:1.5px solid var(--border);border-radius:8px;
+  font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text);
+  background:#F8FAF7;outline:none;transition:all .2s;}
+@media(max-width:780px){.loc-fi{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.15);color:#fff;}}
+.loc-fi.filled{border-color:var(--agri);}
+.loc-fi:focus{border-color:var(--agri);background:#fff;}
+@media(max-width:780px){.loc-fi:focus{background:rgba(255,255,255,.14);}}
+.loc-hint{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--sub);
+  margin-top:5px;line-height:1.4;}
+@media(max-width:780px){.loc-hint{color:rgba(255,255,255,.35);}}
+.ac-spin{width:12px;height:12px;border-radius:50%;border:2px solid rgba(74,155,63,.25);
+  border-top-color:var(--agri);animation:spin .6s linear infinite;display:inline-block;}
+</style>
+</head>
+<body>
+
+<div class="split">
+  <!-- ════ LEFT ════ -->
+  <div class="left">
+    <div class="lp-logo">Agri<span>Hire</span> Australia</div>
+    <h1 class="lp-tagline">Australia's Home for<br><em>Agricultural Hiring</em></h1>
+    <p class="lp-sub">Connect farms with skilled workers across regional Australia. Verified employers. Secure sign-in with OTP confirmation.</p>
+    <div class="feat"><div class="feat-icon">🛂</div><div class="feat-txt"><strong>Visa-verified workers</strong><br>417, 462, 482, 494, PR, Citizen</div></div>
+    <div class="feat"><div class="feat-icon">🤖</div><div class="feat-txt"><strong>AI-powered matching</strong><br>Jobs ranked by your profile</div></div>
+    <div class="feat"><div class="feat-icon">🔐</div><div class="feat-txt"><strong>Secure OTP verification</strong><br>SMS to phone or email code</div></div>
+    <div class="feat"><div class="feat-icon">🗺️</div><div class="feat-txt"><strong>GPS farm discovery</strong><br>Find work near you on the map</div></div>
+  </div>
+
+  <!-- ════ RIGHT (form panel) ════ -->
+  <div class="right">
+    <div class="mob-logo">Agri<span>Hire</span></div>
+
+    <!-- STEP 1: Credentials -->
+    <div id="step-credentials">
+      <!-- Role -->
+      <div class="role-wrap">
+        <div class="role-lbl">I am a…</div>
+        <div class="role-grid">
+          <div class="role-card w-on" id="rc-worker" onclick="setRole('worker')">
+            <div class="rc-icon">🧑‍🌾</div>
+            <div><div class="rc-title">Farm Worker</div><div class="rc-sub">Find farm work</div></div>
+            <div class="rc-check">✓</div>
+          </div>
+          <div class="role-card" id="rc-employer" onclick="setRole('employer')">
+            <div class="rc-icon">🏡</div>
+            <div><div class="rc-title">Farm Owner</div><div class="rc-sub">Hire workers</div></div>
+            <div class="rc-check">✓</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="tabs">
+        <div class="tab on" id="tab-login"    onclick="showTab('login')">Log In</div>
+        <div class="tab"    id="tab-register" onclick="showTab('register')">Register</div>
+      </div>
+
+      <div class="msg" id="msg"></div>
+
+      <!-- ── LOGIN ── -->
+      <div id="form-login">
+        <div class="fg">
+          <label class="fl">Email Address</label>
+          <input class="fi" id="l-email" type="email" placeholder="your@email.com"
+            autocomplete="email" onkeydown="if(event.key==='Enter')doLogin()">
+        </div>
+        <div class="fg">
+          <label class="fl">Password</label>
+          <div class="pw-wrap">
+            <input class="fi" id="l-pw" type="password" placeholder="••••••••"
+              autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()">
+            <button class="pw-eye" onclick="toggleEye('l-pw',this)">👁</button>
+          </div>
+        </div>
+        <span class="forgot" onclick="doForgot()">Forgot password?</span>
+        <button class="btn btn-green" id="btn-login" onclick="doLogin()">
+          <span id="l-txt">Log In →</span><div class="btn-sp" id="l-sp"></div>
+        </button>
+        <div class="terms">Don't have an account? <span onclick="showTab('register')">Create one free →</span></div>
+      </div>
+
+      <!-- ── REGISTER ── -->
+      <div id="form-register" style="display:none;">
+        <div class="row2">
+          <div class="fg"><label class="fl">First Name</label>
+            <input class="fi" id="r-first" type="text" placeholder="Alex" autocomplete="given-name"></div>
+          <div class="fg"><label class="fl">Last Name</label>
+            <input class="fi" id="r-last" type="text" placeholder="Smith" autocomplete="family-name"></div>
+        </div>
+
+        <!-- Farm name — employer only -->
+        <div class="fg" id="farm-grp" style="display:none;">
+          <label class="fl">Farm / Business Name</label>
+          <input class="fi gold" id="r-farm" type="text" placeholder="Sunny Ridge Dairy Farm">
+        </div>
+
+        <div class="fg">
+          <label class="fl">Email Address</label>
+          <input class="fi" id="r-email" type="email" placeholder="your@email.com" autocomplete="email">
+        </div>
+
+        <!-- Mobile number -->
+        <div class="fg">
+          <label class="fl">Mobile Number</label>
+          <div class="phone-row">
+            <div class="phone-prefix">🇦🇺 +61</div>
+            <input class="phone-inp" id="r-phone" type="tel" placeholder="4XX XXX XXX"
+              maxlength="12" oninput="fmtPhone(this)">
+          </div>
+        </div>
+
+        <!-- Location -->
+        <div class="fg">
+          <label class="fl">Your Location</label>
+          <div class="loc-wrap">
+            <div class="loc-row">
+              <input class="fi" id="loc-search" type="text"
+                placeholder="Type suburb or postcode…"
+                autocomplete="off"
+                oninput="locSearch(this.value)"
+                onkeydown="locKeyNav(event)">
+              <button class="loc-gps" onclick="locGPS()" title="Auto-detect location">📍</button>
+            </div>
+            <div class="ac-list" id="loc-list"></div>
+          </div>
+          <div class="loc-hint" id="loc-hint"><span>📍 GPS auto-detect or type suburb / postcode</span></div>
+          <div class="loc-filled">
+            <input class="loc-fi" id="loc-suburb"   type="text" placeholder="Suburb" oninput="locManual()">
+            <input class="loc-fi" id="loc-state"    type="text" placeholder="State"  oninput="locManual()" maxlength="3" style="text-transform:uppercase;">
+            <input class="loc-fi" id="loc-postcode" type="text" placeholder="PC"     oninput="locManual()" maxlength="4">
+          </div>
+        </div>
+
+        <div class="fg">
+          <label class="fl">Password</label>
+          <div class="pw-wrap">
+            <input class="fi" id="r-pw" type="password" placeholder="At least 8 characters"
+              autocomplete="new-password" oninput="checkPw(this.value)">
+            <button class="pw-eye" onclick="toggleEye('r-pw',this)">👁</button>
+          </div>
+          <div class="pw-str" id="pw-str">
+            <div class="ps-bar"><div class="ps-fill" id="ps-fill"></div></div>
+            <div class="ps-txt" id="ps-txt"></div>
+          </div>
+        </div>
+        <div class="fg">
+          <label class="fl">Confirm Password</label>
+          <div class="pw-wrap">
+            <input class="fi" id="r-pw2" type="password" placeholder="Repeat password"
+              autocomplete="new-password" onkeydown="if(event.key==='Enter')doRegister()">
+            <button class="pw-eye" onclick="toggleEye('r-pw2',this)">👁</button>
+          </div>
+        </div>
+
+        <button class="btn btn-green" id="btn-reg" onclick="doRegister()">
+          <span id="r-txt">Create Account →</span><div class="btn-sp" id="r-sp"></div>
+        </button>
+        <div class="terms">
+          By registering you agree to our
+          <a href="/pages/agrihire-registration.html">Terms</a> &
+          <a href="/pages/agrihire-registration.html">Privacy Policy</a>.<br>
+          Already have an account? <span onclick="showTab('login')">Log in →</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════ STEP 2: OTP ════ -->
+    <div id="step-otp" class="otp-step">
+      <div class="back-link" onclick="backToCredentials()">← Back</div>
+
+      <div style="font-family:'Playfair Display',serif;font-size:22px;font-weight:900;
+        color:var(--text);margin-bottom:6px;" id="otp-title">Verify Your Identity</div>
+      <div style="font-size:13px;color:var(--sub);margin-bottom:22px;" id="otp-sub">
+        Choose how you'd like to receive your confirmation code.
+      </div>
+
+      <!-- OTP method choice -->
+      <div id="otp-choice-wrap">
+        <div style="font-size:10px;font-weight:800;text-transform:uppercase;
+          letter-spacing:.09em;color:var(--sub);margin-bottom:10px;">Send code via:</div>
+        <div class="otp-method-row">
+          <div class="otp-method" id="otp-sms" onclick="chooseOTPMethod('sms')">
+            <div class="otp-m-icon">📱</div>
+            <div class="otp-m-title">SMS</div>
+            <div class="otp-m-sub" id="sms-sub">To your mobile</div>
+          </div>
+          <div class="otp-method" id="otp-email" onclick="chooseOTPMethod('email')">
+            <div class="otp-m-icon">✉️</div>
+            <div class="otp-m-title">Email</div>
+            <div class="otp-m-sub" id="email-sub">To your email</div>
+          </div>
+        </div>
+        <button class="btn btn-green" id="btn-send-otp" onclick="sendOTP()" disabled>
+          <span id="send-otp-txt">Send Code →</span>
+          <div class="btn-sp" id="send-otp-sp"></div>
+        </button>
+      </div>
+
+      <!-- Code entry (shown after sending) -->
+      <div id="otp-entry-wrap" style="display:none;">
+        <div class="otp-sent-info" id="otp-sent-info">
+          <div class="osi-icon" id="otp-sent-icon">📱</div>
+          <div>
+            <div class="osi-title" id="otp-sent-title">Code sent!</div>
+            <div class="osi-sub" id="otp-sent-sub">Enter the 6-digit code below</div>
+          </div>
+        </div>
+
+        <div class="msg" id="otp-msg"></div>
+
+        <div class="otp-cells" id="otp-cells">
+          <input class="otp-cell" maxlength="1" inputmode="numeric" pattern="[0-9]*"
+            oninput="otpInput(this,0)" onkeydown="otpKey(event,this,0)">
+          <input class="otp-cell" maxlength="1" inputmode="numeric" pattern="[0-9]*"
+            oninput="otpInput(this,1)" onkeydown="otpKey(event,this,1)">
+          <input class="otp-cell" maxlength="1" inputmode="numeric" pattern="[0-9]*"
+            oninput="otpInput(this,2)" onkeydown="otpKey(event,this,2)">
+          <input class="otp-cell" maxlength="1" inputmode="numeric" pattern="[0-9]*"
+            oninput="otpInput(this,3)" onkeydown="otpKey(event,this,3)">
+          <input class="otp-cell" maxlength="1" inputmode="numeric" pattern="[0-9]*"
+            oninput="otpInput(this,4)" onkeydown="otpKey(event,this,4)">
+          <input class="otp-cell" maxlength="1" inputmode="numeric" pattern="[0-9]*"
+            oninput="otpInput(this,5)" onkeydown="otpKey(event,this,5)">
+        </div>
+
+        <div class="otp-timer">
+          Code expires in <span id="otp-countdown">02:00</span> ·
+          <span class="otp-resend" id="resend-btn" onclick="resendOTP()" style="opacity:.4;pointer-events:none;">Resend</span>
+        </div>
+
+        <button class="btn btn-green" id="btn-verify" onclick="verifyOTP()" disabled>
+          <span id="verify-txt">Verify & Continue →</span>
+          <div class="btn-sp" id="verify-sp"></div>
+        </button>
+
+        <div style="text-align:center;margin-top:12px;">
+          <span onclick="changeOTPMethod()" style="font-size:12px;font-weight:700;
+            color:var(--agri);cursor:pointer;">Switch to other method</span>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /right -->
+</div><!-- /split -->
+
+<div class="overlay" id="overlay">
+  <div class="ov-ring"></div>
+  <div class="ov-txt" id="ov-txt">Please wait…</div>
+</div>
+
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm'
+const sb = createClient(
+  'https://mewcxakzbczcalicuubq.supabase.co',
+  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1ld2N4YWt6YmN6Y2FsaWN1dWJxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzMzMDIzMjcsImV4cCI6MjA4ODg3ODMyN30.ulxbRBP9rx1rYJd2DGqGegSmmlb7GmCpXQMsskuB-uA',
+  { auth:{ persistSession:true, autoRefreshToken:true, storageKey:'agrihire_session' } }
+)
+
+/* ── auto-redirect ── */
+try {
+  const { data:{ session } } = await sb.auth.getSession()
+  if (session) {
+    const { data:p } = await sb.from('profiles').select('role,profile_complete').eq('id',session.user.id).single()
+    if (p) doRedirect(p.role, p.profile_complete)
+  }
+} catch(e) {}
+
+/* ════ STATE ════ */
+let ROLE = 'worker'
+let LOC  = { suburb:'', auState:'', postcode:'', method:'' }
+let OTP_METHOD   = '' // 'sms' | 'email'
+let OTP_CODE     = '' // demo: what we "sent"
+let OTP_TIMER    = null
+let OTP_SECONDS  = 120
+let PENDING_DATA = {} // data waiting for OTP confirm
+let IS_LOGIN     = true
+
+/* ════ ROLE ════ */
+window.setRole = function(r) {
+  ROLE = r
+  const emp = r==='employer'
+  document.getElementById('rc-worker').className   = 'role-card' + (r==='worker'?' w-on':'')
+  document.getElementById('rc-employer').className = 'role-card' + (emp?' e-on':'')
+  document.getElementById('farm-grp').style.display = emp ? 'block' : 'none'
+  const btnReg   = document.getElementById('btn-reg')
+  const btnLogin = document.getElementById('btn-login')
+  if (btnReg)   btnReg.className   = 'btn ' + (emp ? 'btn-gold' : 'btn-green')
+  if (btnLogin) btnLogin.className = 'btn ' + (emp ? 'btn-gold' : 'btn-green')
+}
+
+/* ════ TABS ════ */
+window.showTab = function(t) {
+  IS_LOGIN = t === 'login'
+  document.getElementById('form-login').style.display    = IS_LOGIN ? 'block' : 'none'
+  document.getElementById('form-register').style.display = IS_LOGIN ? 'none' : 'block'
+  clearMsg('msg')
+  const emp = ROLE === 'employer'
+  document.getElementById('tab-login').className    = 'tab' + (IS_LOGIN  ? (emp?' on on-emp':' on') : '')
+  document.getElementById('tab-register').className = 'tab' + (!IS_LOGIN ? (emp?' on on-emp':' on') : '')
+}
+
+/* ════ LOGIN ════ */
+window.doLogin = async function() {
+  const email = document.getElementById('l-email').value.trim().toLowerCase()
+  const pw    = document.getElementById('l-pw').value
+  if (!email) return showMsg('msg','Please enter your email address.','err')
+  if (!pw)    return showMsg('msg','Please enter your password.','err')
+  busy('l',true)
+  try {
+    const { data, error } = await sb.auth.signInWithPassword({ email, password:pw })
+    if (error) throw error
+    // After password OK → go to OTP step
+    PENDING_DATA = { type:'login', userId: data.user.id, email, phone: data.user.phone||'' }
+    busy('l',false)
+    goToOTP(email, data.user.phone||'')
+  } catch(e) {
+    busy('l',false)
+    showMsg('msg', friendlyErr(e.message), 'err')
+  }
+}
+
+/* ════ REGISTER ════ */
+window.doRegister = async function() {
+  const first = document.getElementById('r-first').value.trim()
+  const last  = document.getElementById('r-last').value.trim()
+  const email = document.getElementById('r-email').value.trim().toLowerCase()
+  const phone = document.getElementById('r-phone').value.replace(/\s/g,'')
+  const farm  = document.getElementById('r-farm').value.trim()
+  const pw    = document.getElementById('r-pw').value
+  const pw2   = document.getElementById('r-pw2').value
+
+  if (!first||!last)   return showMsg('msg','Please enter your full name.','err')
+  if (!email.includes('@')) return showMsg('msg','Please enter a valid email.','err')
+  if (ROLE==='employer'&&!farm) return showMsg('msg','Please enter your farm name.','err')
+  if (pw.length < 8)   return showMsg('msg','Password must be at least 8 characters.','err')
+  if (pw !== pw2)       return showMsg('msg','Passwords do not match.','err')
+
+  const suburb   = LOC.suburb   || document.getElementById('loc-suburb').value.trim()
+  const auState  = LOC.auState  || document.getElementById('loc-state').value.trim().toUpperCase()
+  const postcode = LOC.postcode || document.getElementById('loc-postcode').value.trim()
+
+  PENDING_DATA = { type:'register', first, last, email,
+    phone: phone ? '+61'+phone : '', farm, pw, suburb, auState, postcode }
+  goToOTP(email, phone ? '+61 '+phone : '')
+}
+
+/* ════ OTP FLOW ════ */
+function goToOTP(email, phone) {
+  clearMsg('msg')
+  document.getElementById('step-credentials').style.display = 'none'
+  document.getElementById('step-otp').classList.add('show')
+
+  // Update sub-labels
+  const maskedEmail = email.replace(/(.{2}).+(@.+)/, '$1***$2')
+  const maskedPhone = phone ? phone.replace(/(\+61\s?4\d{2})\s?\d{3}\s?\d{3}/, '$1 *** ***') : ''
+
+  document.getElementById('sms-sub').textContent   = maskedPhone || 'No phone on file'
+  document.getElementById('email-sub').textContent = maskedEmail
+
+  const smsBtn = document.getElementById('otp-sms')
+  if (!phone) {
+    smsBtn.style.opacity = '.4'
+    smsBtn.style.pointerEvents = 'none'
+    smsBtn.title = 'No phone number registered'
+    // Auto-select email
+    chooseOTPMethod('email')
+  }
+
+  // Style
+  const sendBtn = document.getElementById('btn-send-otp')
+  sendBtn.className = 'btn ' + (ROLE==='employer'?'btn-gold':'btn-green')
+}
+
+window.chooseOTPMethod = function(method) {
+  OTP_METHOD = method
+  const isEmp = ROLE === 'employer'
+  document.getElementById('otp-sms').className   = 'otp-method' + (method==='sms' ? (isEmp?' emp-sel':' sel') : '')
+  document.getElementById('otp-email').className = 'otp-method' + (method==='email' ? (isEmp?' emp-sel':' sel') : '')
+  document.getElementById('btn-send-otp').disabled = false
+}
+
+window.sendOTP = async function() {
+  if (!OTP_METHOD) return
+  setOTPBusy('send-otp',true)
+
+  // Generate demo OTP (in production: call Supabase / Twilio)
+  OTP_CODE = Math.floor(100000 + Math.random()*900000).toString()
+
+  // Simulate API delay
+  await sleep(900)
+
+  // In production, here you'd call:
+  // if OTP_METHOD === 'sms': Twilio / Supabase Phone OTP
+  // if OTP_METHOD === 'email': Supabase email OTP or custom SMTP
+
+  setOTPBusy('send-otp',false)
+
+  // Show code entry
+  document.getElementById('otp-choice-wrap').style.display = 'none'
+  document.getElementById('otp-entry-wrap').style.display  = 'block'
+
+  if (OTP_METHOD === 'sms') {
+    document.getElementById('otp-sent-icon').textContent  = '📱'
+    document.getElementById('otp-sent-title').textContent = 'SMS sent!'
+    document.getElementById('otp-sent-sub').textContent   = 'Check your messages — code expires in 2 min'
+  } else {
+    document.getElementById('otp-sent-icon').textContent  = '✉️'
+    document.getElementById('otp-sent-title').textContent = 'Email sent!'
+    document.getElementById('otp-sent-sub').textContent   = 'Check your inbox (and spam folder)'
+  }
+
+  // For demo: show the code in console + as alert
+  console.log('🔐 Demo OTP:', OTP_CODE)
+  // In development only — remove in production:
+  setTimeout(() => {
+    showMsg('otp-msg', `🔐 Demo mode: your code is ${OTP_CODE}`, 'ok')
+  }, 500)
+
+  startOTPTimer()
+  document.getElementById('btn-verify').className = 'btn ' + (ROLE==='employer'?'btn-gold':'btn-green')
+  document.querySelectorAll('.otp-cell')[0].focus()
+}
+
+window.resendOTP = async function() {
+  clearAllCells()
+  clearMsg('otp-msg')
+  OTP_CODE = Math.floor(100000 + Math.random()*900000).toString()
+  console.log('🔐 New demo OTP:', OTP_CODE)
+  showMsg('otp-msg', `🔐 Resent! Demo code: ${OTP_CODE}`, 'ok')
+  resetTimer()
+  document.querySelectorAll('.otp-cell')[0].focus()
+}
+
+window.changeOTPMethod = function() {
+  document.getElementById('otp-choice-wrap').style.display = 'block'
+  document.getElementById('otp-entry-wrap').style.display  = 'none'
+  clearAllCells()
+  clearMsg('otp-msg')
+  clearInterval(OTP_TIMER)
+}
+
+window.verifyOTP = async function() {
+  const entered = [...document.querySelectorAll('.otp-cell')].map(c=>c.value).join('')
+  if (entered.length < 6) return showMsg('otp-msg','Please enter all 6 digits.','err')
+
+  if (entered !== OTP_CODE) {
+    showMsg('otp-msg','❌ Incorrect code. Please check and try again.','err')
+    clearAllCells()
+    document.querySelectorAll('.otp-cell')[0].focus()
+    return
+  }
+
+  setOTPBusy('verify',true)
+  clearInterval(OTP_TIMER)
+
+  try {
+    if (PENDING_DATA.type === 'login') {
+      // Login already authenticated, just redirect
+      const { data:p } = await sb.from('profiles')
+        .select('role,profile_complete').eq('id',PENDING_DATA.userId).single()
+      doRedirect(p?.role || ROLE, p?.profile_complete || false)
+
+    } else {
+      // Complete registration
+      overlay('Creating your account…')
+      const { data, error } = await sb.auth.signUp({
+        email: PENDING_DATA.email,
+        password: PENDING_DATA.pw,
+        options: { data: { full_name: PENDING_DATA.first+' '+PENDING_DATA.last,
+          role: ROLE, farm_name: PENDING_DATA.farm||null } }
+      })
+      if (error) throw error
+
+      if (!data.session) {
+        hideOverlay()
+        setOTPBusy('verify',false)
+        showMsg('otp-msg','✅ Account created! Check your email to confirm, then log in.','ok')
+        setTimeout(()=>{ document.getElementById('step-otp').classList.remove('show'); document.getElementById('step-credentials').style.display='block'; showTab('login') },2500)
+        return
+      }
+
+      const uid = data.user.id
+      await sb.from('profiles').upsert({ id:uid, email:PENDING_DATA.email,
+        full_name:PENDING_DATA.first+' '+PENDING_DATA.last, role:ROLE, profile_complete:false,
+        phone: PENDING_DATA.phone||null }, {onConflict:'id'})
+
+      if (ROLE === 'employer') {
+        await sb.from('employer_profiles').upsert({
+          id:uid, farm_name:PENDING_DATA.farm, contact_name:PENDING_DATA.first+' '+PENDING_DATA.last,
+          contact_email:PENDING_DATA.email, state:PENDING_DATA.auState||null,
+          suburb:PENDING_DATA.suburb||null, postcode:PENDING_DATA.postcode||null
+        },{onConflict:'id'})
+      } else {
+        await sb.from('worker_profiles').upsert({
+          id:uid, state:PENDING_DATA.auState||null,
+          suburb:PENDING_DATA.suburb||null, postcode:PENDING_DATA.postcode||null
+        },{onConflict:'id'})
+      }
+      doRedirect(ROLE, false)
+    }
+  } catch(e) {
+    hideOverlay()
+    setOTPBusy('verify',false)
+    showMsg('otp-msg', friendlyErr(e.message), 'err')
+  }
+}
+
+window.backToCredentials = function() {
+  clearInterval(OTP_TIMER)
+  document.getElementById('step-otp').classList.remove('show')
+  document.getElementById('step-credentials').style.display = 'block'
+  document.getElementById('otp-choice-wrap').style.display = 'block'
+  document.getElementById('otp-entry-wrap').style.display  = 'none'
+  OTP_METHOD = ''
+  document.getElementById('otp-sms').className   = 'otp-method'
+  document.getElementById('otp-email').className = 'otp-method'
+  document.getElementById('btn-send-otp').disabled = true
+  clearAllCells()
+}
+
+/* ── OTP Cells ── */
+window.otpInput = function(el, idx) {
+  el.value = el.value.replace(/\D/g,'').slice(-1)
+  el.classList.toggle('filled', !!el.value)
+  if (el.value && idx < 5) {
+    document.querySelectorAll('.otp-cell')[idx+1].focus()
+  }
+  // Enable verify if all filled
+  const all = [...document.querySelectorAll('.otp-cell')].every(c=>c.value)
+  document.getElementById('btn-verify').disabled = !all
+}
+
+window.otpKey = function(e, el, idx) {
+  if (e.key==='Backspace' && !el.value && idx > 0) {
+    document.querySelectorAll('.otp-cell')[idx-1].focus()
+  }
+  if (e.key==='ArrowLeft'  && idx > 0) document.querySelectorAll('.otp-cell')[idx-1].focus()
+  if (e.key==='ArrowRight' && idx < 5) document.querySelectorAll('.otp-cell')[idx+1].focus()
+  if (e.key==='Enter') verifyOTP()
+}
+
+function clearAllCells() {
+  document.querySelectorAll('.otp-cell').forEach(c => { c.value=''; c.classList.remove('filled') })
+  document.getElementById('btn-verify').disabled = true
+}
+
+/* ── OTP Timer ── */
+function startOTPTimer() {
+  OTP_SECONDS = 120
+  renderTimer()
+  OTP_TIMER = setInterval(() => {
+    OTP_SECONDS--
+    renderTimer()
+    if (OTP_SECONDS <= 0) {
+      clearInterval(OTP_TIMER)
+      document.getElementById('resend-btn').style.opacity = '1'
+      document.getElementById('resend-btn').style.pointerEvents = 'auto'
+    }
+  }, 1000)
+}
+
+function resetTimer() {
+  clearInterval(OTP_TIMER)
+  OTP_SECONDS = 120
+  document.getElementById('resend-btn').style.opacity = '.4'
+  document.getElementById('resend-btn').style.pointerEvents = 'none'
+  startOTPTimer()
+}
+
+function renderTimer() {
+  const m = String(Math.floor(OTP_SECONDS/60)).padStart(2,'0')
+  const s = String(OTP_SECONDS%60).padStart(2,'0')
+  document.getElementById('otp-countdown').textContent = `${m}:${s}`
+}
+
+/* ════ REDIRECT ════ */
+function doRedirect(role, profileComplete) {
+  overlay(role==='employer'?'🏡 Opening your dashboard…':'🌾 Opening job feed…')
+  setTimeout(() => {
+    location.href = role==='employer'
+      ? '/pages/agrihire-employer-dashboard.html'
+      : (profileComplete ? '/pages/agrihire-worker-jobs.html' : '/pages/agrihire-worker-profile.html')
+  }, 700)
+}
+
+/* ════ FORGOT PASSWORD ════ */
+window.doForgot = async function() {
+  const email = document.getElementById('l-email').value.trim()
+  if (!email) return showMsg('msg','Enter your email address first.','err')
+  await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin+'/reset-password.html' })
+  showMsg('msg','✅ Password reset email sent! Check your inbox.','ok')
+}
+
+/* ════ LOCATION AUTOCOMPLETE ════ */
+const AU_SUBURBS=[
+  {s:'Melbourne',st:'VIC',pc:'3000'},{s:'Geelong',st:'VIC',pc:'3220'},
+  {s:'Warragul',st:'VIC',pc:'3820'},{s:'Ballarat',st:'VIC',pc:'3350'},
+  {s:'Shepparton',st:'VIC',pc:'3630'},{s:'Bendigo',st:'VIC',pc:'3550'},
+  {s:'Mildura',st:'VIC',pc:'3500'},{s:'Wangaratta',st:'VIC',pc:'3677'},
+  {s:'Traralgon',st:'VIC',pc:'3844'},{s:'Sale',st:'VIC',pc:'3850'},
+  {s:'Horsham',st:'VIC',pc:'3400'},{s:'Echuca',st:'VIC',pc:'3564'},
+  {s:'Sydney',st:'NSW',pc:'2000'},{s:'Wagga Wagga',st:'NSW',pc:'2650'},
+  {s:'Orange',st:'NSW',pc:'2800'},{s:'Dubbo',st:'NSW',pc:'2830'},
+  {s:'Tamworth',st:'NSW',pc:'2340'},{s:'Griffith',st:'NSW',pc:'2680'},
+  {s:'Young',st:'NSW',pc:'2594'},{s:'Narrandera',st:'NSW',pc:'2700'},
+  {s:'Brisbane',st:'QLD',pc:'4000'},{s:'Bundaberg',st:'QLD',pc:'4670'},
+  {s:'Toowoomba',st:'QLD',pc:'4350'},{s:'Cairns',st:'QLD',pc:'4870'},
+  {s:'Bowen',st:'QLD',pc:'4805'},{s:'Ayr',st:'QLD',pc:'4807'},
+  {s:'Perth',st:'WA',pc:'6000'},{s:'Bunbury',st:'WA',pc:'6230'},
+  {s:'Geraldton',st:'WA',pc:'6530'},{s:'Albany',st:'WA',pc:'6330'},
+  {s:'Adelaide',st:'SA',pc:'5000'},{s:'Mount Gambier',st:'SA',pc:'5290'},
+  {s:'Berri',st:'SA',pc:'5343'},{s:'Renmark',st:'SA',pc:'5341'},
+  {s:'Hobart',st:'TAS',pc:'7000'},{s:'Launceston',st:'TAS',pc:'7250'},
+  {s:'Devonport',st:'TAS',pc:'7310'},{s:'Burnie',st:'TAS',pc:'7320'},
+  {s:'Darwin',st:'NT',pc:'0800'},{s:'Katherine',st:'NT',pc:'0850'},
+  {s:'Alice Springs',st:'NT',pc:'0870'},{s:'Canberra',st:'ACT',pc:'2600'},
+]
+
+let locTimer
+window.locSearch = function(q) {
+  clearTimeout(locTimer)
+  const list = document.getElementById('loc-list')
+  if (q.length < 1) { list.classList.remove('show'); return }
+  locTimer = setTimeout(async () => {
+    const ql = q.toLowerCase()
+    const isNum = /^\d+$/.test(q)
+    let matches = AU_SUBURBS.filter(s =>
+      isNum ? s.pc.startsWith(q) :
+      s.s.toLowerCase().startsWith(ql) || s.s.toLowerCase().includes(' '+ql)
+    ).slice(0,8)
+    // Try Nominatim for more results
+    try {
+      const r = await fetch(`https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(q+' australia')}&format=json&addressdetails=1&limit=5&countrycodes=au`,
+        {headers:{'Accept-Language':'en-AU'}})
+      const data = await r.json()
+      const seen = new Set(matches.map(m=>m.s+'|'+m.st))
+      data.forEach(x => {
+        const suburb = x.address?.suburb||x.address?.town||x.address?.village||x.address?.city||''
+        const st = x.address?.state_code||x.address?.state||''
+        const pc = x.address?.postcode||''
+        if (suburb && !seen.has(suburb+'|'+st)) {
+          seen.add(suburb+'|'+st)
+          matches.push({s:suburb,st,pc})
+        }
+      })
+    } catch(e) {}
+    if (!matches.length) { list.classList.remove('show'); return }
+    list.innerHTML = matches.map(m => {
+      const hi = m.s.replace(new RegExp(q,'gi'), t=>`<strong style="color:var(--agri);">${t}</strong>`)
+      return `<div class="ac-item" onclick="locSelect('${m.s}','${m.st}','${m.pc}')">
+        <div><div class="aci-s">${hi}</div><div class="aci-st">${m.st}</div></div>
+        <div class="aci-pc">${m.pc}</div>
+      </div>`
+    }).join('')
+    list.classList.add('show')
+  }, 250)
+}
+
+window.locSelect = function(suburb, auState, postcode) {
+  LOC = { suburb, auState, postcode, method:'search' }
+  document.getElementById('loc-search').value = suburb+', '+auState
+  document.getElementById('loc-suburb').value = suburb
+  document.getElementById('loc-state').value  = auState
+  document.getElementById('loc-postcode').value = postcode
+  document.querySelectorAll('.loc-fi').forEach(el => el.classList.add('filled'))
+  document.getElementById('loc-list').classList.remove('show')
+  document.getElementById('loc-hint').innerHTML = `<span style="color:var(--agri);font-weight:700;">✅ ${suburb}, ${auState} ${postcode}</span> <span style="cursor:pointer;color:var(--sub);margin-left:6px;" onclick="locClear()">✕ Change</span>`
+}
+
+window.locKeyNav = function(e) {
+  const list = document.getElementById('loc-list')
+  const items = list.querySelectorAll('.ac-item')
+  let active = [...items].findIndex(i=>i.classList.contains('active'))
+  if (e.key==='ArrowDown'){e.preventDefault();active=Math.min(active+1,items.length-1)}
+  else if (e.key==='ArrowUp'){e.preventDefault();active=Math.max(active-1,0)}
+  else if (e.key==='Enter'&&active>=0){items[active].click();return}
+  else if (e.key==='Escape'){list.classList.remove('show');return}
+  else return
+  items.forEach((i,n)=>i.classList.toggle('active',n===active))
+  items[active]?.scrollIntoView({block:'nearest'})
+}
+
+window.locGPS = function() {
+  if (!navigator.geolocation) return showMsg('msg','GPS not supported on this device.','err')
+  document.getElementById('loc-hint').innerHTML = '<span class="ac-spin"></span> Detecting your location…'
+  navigator.geolocation.getCurrentPosition(async pos => {
+    try {
+      const {latitude:lat,longitude:lng} = pos.coords
+      const r = await fetch(`https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lng}&format=json&addressdetails=1`,{headers:{'Accept-Language':'en-AU'}})
+      const d = await r.json()
+      const suburb = d.address?.suburb||d.address?.town||d.address?.village||''
+      const st     = d.address?.state_code||d.address?.state||''
+      const pc     = d.address?.postcode||''
+      if (suburb) { locSelect(suburb,st,pc); document.getElementById('loc-search').value=suburb+', '+st }
+      else { document.getElementById('loc-hint').innerHTML='<span>📍 Could not detect suburb. Please type manually.</span>' }
+    } catch { document.getElementById('loc-hint').innerHTML='<span>📍 GPS failed. Please type your suburb.</span>' }
+  }, () => { document.getElementById('loc-hint').innerHTML='<span>📍 Permission denied. Please type your suburb.</span>' })
+}
+
+window.locManual = function() {
+  LOC = {
+    suburb:   document.getElementById('loc-suburb').value.trim(),
+    auState:  document.getElementById('loc-state').value.trim().toUpperCase(),
+    postcode: document.getElementById('loc-postcode').value.trim(),
+    method:   'manual'
+  }
+  document.getElementById('loc-state').value = LOC.auState
+}
+
+window.locClear = function() {
+  LOC = {suburb:'',auState:'',postcode:'',method:''}
+  document.getElementById('loc-search').value = ''
+  document.querySelectorAll('.loc-fi').forEach(el=>{el.value='';el.classList.remove('filled')})
+  document.getElementById('loc-hint').innerHTML='<span>📍 GPS auto-detect or type suburb / postcode</span>'
+}
+
+document.addEventListener('click', e => {
+  if (!e.target.closest('.loc-wrap')) document.getElementById('loc-list').classList.remove('show')
+})
+
+/* ════ HELPERS ════ */
+window.fmtPhone = function(el) {
+  let v = el.value.replace(/\D/g,'').slice(0,9)
+  if (v.length>3) v=v.slice(0,3)+' '+v.slice(3)
+  if (v.length>7) v=v.slice(0,7)+' '+v.slice(7)
+  el.value = v
+}
+
+function showMsg(id, txt, type) {
+  const el = document.getElementById(id)
+  if (!el) return
+  el.textContent = txt; el.className = 'msg '+type
+  el.scrollIntoView({behavior:'smooth',block:'nearest'})
+}
+function clearMsg(id) {
+  const el = document.getElementById(id)
+  if (el) { el.className='msg'; el.textContent='' }
+}
+
+function busy(f, on) {
+  const btn = document.getElementById('btn-'+(f==='l'?'login':'reg'))
+  const txt = document.getElementById(f+'-txt')
+  const sp  = document.getElementById(f+'-sp')
+  if (btn) btn.disabled = on
+  if (txt) txt.style.display = on?'none':'inline'
+  if (sp)  sp.style.display  = on?'flex':'none'
+}
+
+function setOTPBusy(id, on) {
+  const btn = document.getElementById('btn-'+id)
+  const txt = document.getElementById(id+'-txt')
+  const sp  = document.getElementById(id+'-sp')
+  if (btn) btn.disabled = on
+  if (txt) txt.style.display = on?'none':'inline'
+  if (sp)  sp.style.display  = on?'flex':'none'
+}
+
+function overlay(txt) {
+  document.getElementById('ov-txt').textContent = txt
+  document.getElementById('overlay').classList.add('on')
+}
+function hideOverlay() { document.getElementById('overlay').classList.remove('on') }
+
+function friendlyErr(msg='') {
+  if (msg.includes('Invalid login')||msg.includes('invalid_credentials')) return '❌ Incorrect email or password.'
+  if (msg.includes('already registered')||msg.includes('already been registered')) return '⚠️ Email already registered. Please log in.'
+  if (msg.includes('Email not confirmed')) return '⚠️ Confirm your email first, then log in.'
+  if (msg.includes('Password should')) return '❌ Password must be at least 8 characters.'
+  if (msg.includes('network')||msg.includes('fetch')) return '⚠️ Network error. Check your connection.'
+  return '❌ '+msg
+}
+
+window.toggleEye = function(id, btn) {
+  const el = document.getElementById(id)
+  el.type = el.type==='password' ? 'text' : 'password'
+  btn.textContent = el.type==='password' ? '👁' : '🙈'
+}
+
+window.checkPw = function(pw) {
+  const el   = document.getElementById('pw-str')
+  const fill = document.getElementById('ps-fill')
+  const txt  = document.getElementById('ps-txt')
+  el.style.display = pw.length ? 'block' : 'none'
+  const score = [pw.length>=8,/[A-Z]/.test(pw),/[0-9]/.test(pw),/[^A-Za-z0-9]/.test(pw)].filter(Boolean).length
+  const cols  = ['#E74C3C','#E67E22','#F1C40F','#2ECC71']
+  const labs  = ['Too short','Fair','Good','Strong ✅']
+  fill.style.width      = (score*25)+'%'
+  fill.style.background = cols[score-1]||'#E74C3C'
+  txt.textContent       = labs[score-1]||'Too short'
+  txt.style.color       = cols[score-1]||'#E74C3C'
+}
+
+function sleep(ms) { return new Promise(r=>setTimeout(r,ms)) }
+</script>
+</body>
+</html>

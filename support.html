@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgriHire Australia — Support & Help Centre</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════
+   BRAND TOKENS
+═══════════════════════════════════════ */
+:root{
+  --navy:   #0D1B2E;
+  --navy2:  #132338;
+  --navy3:  #1A2E48;
+  --agri:   #4A9B3F;
+  --agri2:  #3A8A2F;
+  --agri-glow: rgba(74,155,63,.18);
+  --gold:   #D4A843;
+  --gold2:  #E8C060;
+  --gold-glow: rgba(212,168,83,.15);
+  --mist:   #EEF2EC;
+  --red:    #E74C3C;
+  --border: rgba(255,255,255,.08);
+  --border2:rgba(255,255,255,.13);
+  --glass:  rgba(255,255,255,.04);
+  --glass2: rgba(255,255,255,.07);
+}
+
+/* ═══════════════════════════════════════
+   RESET & BASE
+═══════════════════════════════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--navy);
+  color:#fff;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* ═══════════════════════════════════════
+   ANIMATED BACKGROUND
+═══════════════════════════════════════ */
+.bg-layer{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 60% 50% at 15% 20%, rgba(74,155,63,.07) 0%,transparent 70%),
+    radial-gradient(ellipse 50% 40% at 85% 70%, rgba(212,168,83,.05) 0%,transparent 70%),
+    radial-gradient(ellipse 80% 60% at 50% 50%, rgba(13,27,46,1) 0%,transparent 100%);
+}
+.bg-grain{
+  position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.025;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+/* ═══════════════════════════════════════
+   NAV
+═══════════════════════════════════════ */
+.nav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(13,27,46,.85);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+  padding:0 32px;height:64px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.nav-logo img{height:34px;object-fit:contain;}
+.nav-links{display:flex;align-items:center;gap:24px;}
+.nav-link{font-size:13px;font-weight:700;color:rgba(255,255,255,.45);
+  text-decoration:none;transition:color .2s;}
+.nav-link:hover{color:#fff;}
+.nav-btn{
+  padding:8px 18px;border-radius:9px;background:var(--agri);
+  color:#fff;font-size:12px;font-weight:800;text-decoration:none;
+  transition:all .2s;
+}
+.nav-btn:hover{background:var(--agri2);}
+@media(max-width:600px){
+  .nav-links{display:none;}
+  .nav{padding:0 20px;}
+}
+
+/* ═══════════════════════════════════════
+   HERO
+═══════════════════════════════════════ */
+.hero{
+  position:relative;z-index:1;
+  padding:72px 32px 56px;
+  text-align:center;
+  max-width:700px;margin:0 auto;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:6px 14px;border-radius:999px;
+  background:var(--agri-glow);border:1px solid rgba(74,155,63,.25);
+  font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;
+  color:var(--agri);margin-bottom:20px;
+}
+.hero h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(32px,5vw,52px);font-weight:900;
+  line-height:1.08;margin-bottom:14px;
+}
+.hero h1 em{font-style:italic;color:var(--gold);}
+.hero-sub{
+  font-size:16px;color:rgba(255,255,255,.45);
+  line-height:1.65;max-width:520px;margin:0 auto 32px;
+}
+.hero-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;}
+.chip{
+  padding:7px 14px;border-radius:999px;
+  background:var(--glass);border:1px solid var(--border);
+  font-size:12px;font-weight:700;color:rgba(255,255,255,.5);
+  cursor:pointer;transition:all .2s;
+}
+.chip:hover{background:var(--glass2);color:#fff;border-color:var(--border2);}
+.chip.gold{border-color:rgba(212,168,83,.25);color:var(--gold);background:var(--gold-glow);}
+.chip.green{border-color:rgba(74,155,63,.25);color:#6ECC62;background:var(--agri-glow);}
+
+/* ═══════════════════════════════════════
+   MAIN LAYOUT
+═══════════════════════════════════════ */
+.main{
+  position:relative;z-index:1;
+  max-width:1100px;margin:0 auto;
+  padding:0 24px 80px;
+  display:grid;
+  grid-template-columns:320px 1fr;
+  gap:24px;
+  align-items:start;
+}
+@media(max-width:900px){
+  .main{grid-template-columns:1fr;}
+}
+
+/* ═══════════════════════════════════════
+   LEFT SIDEBAR — Contact & Quick Help
+═══════════════════════════════════════ */
+.sidebar{display:flex;flex-direction:column;gap:16px;}
+
+.sidebar-card{
+  background:var(--navy2);
+  border:1px solid var(--border);
+  border-radius:18px;padding:22px;
+}
+.sc-title{
+  font-size:11px;font-weight:800;text-transform:uppercase;
+  letter-spacing:.09em;color:rgba(255,255,255,.3);
+  margin-bottom:14px;
+}
+.contact-item{
+  display:flex;align-items:center;gap:12px;
+  padding:11px 12px;border-radius:11px;
+  background:var(--glass);border:1px solid var(--border);
+  margin-bottom:8px;cursor:pointer;transition:all .2s;
+  text-decoration:none;
+}
+.contact-item:hover{background:var(--glass2);border-color:var(--border2);}
+.ci-icon{
+  width:36px;height:36px;border-radius:10px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:17px;
+}
+.ci-icon.green{background:var(--agri-glow);}
+.ci-icon.gold{background:var(--gold-glow);}
+.ci-icon.blue{background:rgba(59,130,246,.12);}
+.ci-label{font-size:13px;font-weight:700;color:#fff;}
+.ci-sub{font-size:11px;color:rgba(255,255,255,.35);margin-top:1px;}
+
+/* Quick topics */
+.topic-btn{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 12px;border-radius:11px;
+  background:var(--glass);border:1px solid var(--border);
+  margin-bottom:7px;cursor:pointer;transition:all .2s;
+  font-size:13px;font-weight:600;color:rgba(255,255,255,.6);
+  text-align:left;width:100%;
+}
+.topic-btn:hover{background:var(--glass2);color:#fff;border-color:var(--border2);}
+.topic-btn .tb-icon{font-size:16px;flex-shrink:0;}
+.topic-btn .tb-arrow{margin-left:auto;opacity:.3;font-size:11px;}
+
+/* Ticket status badge */
+.status-badge{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:4px 10px;border-radius:999px;font-size:10px;font-weight:800;
+}
+.sb-open{background:rgba(74,155,63,.15);color:#6ECC62;border:1px solid rgba(74,155,63,.25);}
+.sb-busy{background:rgba(212,168,83,.12);color:var(--gold);border:1px solid rgba(212,168,83,.2);}
+
+/* ═══════════════════════════════════════
+   RIGHT — AI CHAT PANEL
+═══════════════════════════════════════ */
+.chat-panel{
+  background:var(--navy2);
+  border:1px solid var(--border);
+  border-radius:20px;
+  display:flex;flex-direction:column;
+  height:680px;
+  overflow:hidden;
+}
+
+/* Chat header */
+.chat-header{
+  padding:18px 22px;
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:14px;flex-shrink:0;
+}
+.ch-avatar{
+  width:44px;height:44px;border-radius:13px;
+  background:linear-gradient(135deg,var(--agri),var(--agri2));
+  display:flex;align-items:center;justify-content:center;font-size:20px;
+  box-shadow:0 4px 14px rgba(74,155,63,.25);flex-shrink:0;position:relative;
+}
+.ch-online{
+  position:absolute;bottom:-2px;right:-2px;
+  width:12px;height:12px;border-radius:50%;
+  background:#2ECC71;border:2px solid var(--navy2);
+}
+.ch-info .ch-name{font-size:15px;font-weight:800;color:#fff;}
+.ch-info .ch-status{font-size:11px;color:rgba(255,255,255,.35);margin-top:2px;}
+.ch-mode-toggle{
+  margin-left:auto;display:flex;gap:0;
+  background:var(--glass);border:1px solid var(--border);
+  border-radius:9px;padding:3px;
+}
+.cmt-btn{
+  padding:5px 12px;border-radius:7px;font-size:11px;font-weight:800;
+  cursor:pointer;transition:all .2s;color:rgba(255,255,255,.35);border:none;
+  background:none;font-family:'DM Sans',sans-serif;
+}
+.cmt-btn.on{background:var(--agri);color:#fff;}
+.cmt-btn.on.complaint-mode{background:var(--gold);color:var(--navy);}
+
+/* Chat messages */
+.chat-messages{
+  flex:1;overflow-y:auto;padding:20px;
+  display:flex;flex-direction:column;gap:14px;
+  scroll-behavior:smooth;
+}
+.chat-messages::-webkit-scrollbar{width:4px;}
+.chat-messages::-webkit-scrollbar-track{background:transparent;}
+.chat-messages::-webkit-scrollbar-thumb{background:rgba(255,255,255,.1);border-radius:2px;}
+
+/* Message bubbles */
+.msg-row{display:flex;gap:10px;align-items:flex-end;animation:msgIn .25s ease;}
+@keyframes msgIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.msg-row.user{flex-direction:row-reverse;}
+
+.msg-avatar{
+  width:30px;height:30px;border-radius:9px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:14px;
+}
+.msg-avatar.ai{background:linear-gradient(135deg,var(--agri),var(--agri2));}
+.msg-avatar.user-av{background:var(--gold-glow);border:1px solid rgba(212,168,83,.3);}
+
+.msg-bubble{
+  max-width:78%;padding:12px 16px;border-radius:16px;
+  font-size:13.5px;line-height:1.6;
+}
+.msg-bubble.ai{
+  background:var(--glass2);border:1px solid var(--border);
+  border-bottom-left-radius:5px;color:rgba(255,255,255,.85);
+}
+.msg-bubble.user{
+  background:linear-gradient(135deg,var(--agri),var(--agri2));
+  color:#fff;border-bottom-right-radius:5px;
+  box-shadow:0 4px 12px rgba(74,155,63,.2);
+}
+.msg-bubble.complaint{
+  background:linear-gradient(135deg,var(--gold),#B8860B);
+  color:var(--navy);
+}
+.msg-time{
+  font-size:10px;color:rgba(255,255,255,.2);
+  margin-top:4px;
+  text-align:right;
+}
+.msg-time.ai-time{text-align:left;}
+
+/* Typing indicator */
+.typing-indicator{
+  display:none;align-items:center;gap:10px;
+  padding:4px 0;
+}
+.typing-indicator.show{display:flex;}
+.typing-dots{display:flex;gap:4px;align-items:center;}
+.td{
+  width:7px;height:7px;border-radius:50%;
+  background:rgba(255,255,255,.25);
+  animation:tdPulse 1.2s ease-in-out infinite;
+}
+.td:nth-child(2){animation-delay:.2s;}
+.td:nth-child(3){animation-delay:.4s;}
+@keyframes tdPulse{0%,60%,100%{opacity:.25;transform:scale(1)}30%{opacity:1;transform:scale(1.2)}}
+.typing-txt{font-size:12px;color:rgba(255,255,255,.3);}
+
+/* Suggestion chips inside chat */
+.chat-suggestions{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;}
+.cs-chip{
+  padding:5px 12px;border-radius:999px;font-size:11px;font-weight:700;
+  background:var(--glass);border:1px solid var(--border2);
+  color:rgba(255,255,255,.55);cursor:pointer;transition:all .2s;
+}
+.cs-chip:hover{background:var(--agri-glow);border-color:rgba(74,155,63,.35);color:#6ECC62;}
+
+/* Chat input */
+.chat-input-area{
+  padding:14px 16px;border-top:1px solid var(--border);flex-shrink:0;
+}
+.chat-input-row{
+  display:flex;gap:8px;align-items:flex-end;
+}
+.chat-textarea{
+  flex:1;background:var(--glass);border:1.5px solid var(--border);
+  border-radius:13px;padding:11px 14px;
+  color:#fff;font-family:'DM Sans',sans-serif;font-size:13.5px;
+  outline:none;resize:none;min-height:44px;max-height:120px;
+  transition:border-color .2s;line-height:1.5;
+}
+.chat-textarea::placeholder{color:rgba(255,255,255,.25);}
+.chat-textarea:focus{border-color:var(--agri);}
+.chat-send{
+  width:44px;height:44px;border-radius:12px;flex-shrink:0;
+  background:var(--agri);border:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .2s;font-size:18px;
+}
+.chat-send:hover{background:var(--agri2);transform:scale(1.05);}
+.chat-send:disabled{opacity:.4;cursor:not-allowed;transform:none;}
+
+/* Input actions row */
+.input-actions{
+  display:flex;align-items:center;gap:10px;margin-bottom:8px;
+}
+.ia-btn{
+  display:flex;align-items:center;gap:5px;
+  font-size:11px;font-weight:700;color:rgba(255,255,255,.3);
+  cursor:pointer;padding:4px 8px;border-radius:6px;
+  background:none;border:none;font-family:'DM Sans',sans-serif;
+  transition:all .2s;
+}
+.ia-btn:hover{color:rgba(255,255,255,.6);background:var(--glass);}
+.ia-sep{width:1px;height:14px;background:var(--border);}
+.char-count{font-size:10px;color:rgba(255,255,255,.2);margin-left:auto;}
+
+/* ═══════════════════════════════════════
+   COMPLAINT FORM PANEL (hidden initially)
+═══════════════════════════════════════ */
+.complaint-form-panel{
+  display:none;
+  padding:22px;overflow-y:auto;flex:1;
+}
+.complaint-form-panel.show{display:block;}
+
+.cf-title{
+  font-family:'Playfair Display',serif;
+  font-size:20px;font-weight:900;color:#fff;margin-bottom:4px;
+}
+.cf-sub{font-size:13px;color:rgba(255,255,255,.4);margin-bottom:22px;line-height:1.5;}
+
+.f-group{margin-bottom:16px;}
+.f-label{
+  display:block;font-size:10px;font-weight:800;
+  text-transform:uppercase;letter-spacing:.07em;
+  color:rgba(255,255,255,.3);margin-bottom:5px;
+}
+.f-label span{color:var(--red);margin-left:2px;}
+.f-input,.f-select,.f-textarea{
+  width:100%;padding:11px 14px;
+  background:rgba(255,255,255,.06);
+  border:1.5px solid rgba(255,255,255,.1);
+  border-radius:10px;color:#fff;
+  font-family:'DM Sans',sans-serif;font-size:13.5px;
+  outline:none;transition:all .2s;
+}
+.f-input::placeholder,.f-textarea::placeholder{color:rgba(255,255,255,.2);}
+.f-input:focus,.f-select:focus,.f-textarea:focus{border-color:var(--gold);background:rgba(255,255,255,.09);}
+.f-select{cursor:pointer;}
+.f-select option{background:var(--navy2);color:#fff;}
+.f-textarea{resize:vertical;min-height:100px;line-height:1.55;}
+.f-row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+
+/* Priority selector */
+.priority-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.prio-card{
+  padding:10px;border-radius:10px;border:1.5px solid var(--border);
+  background:var(--glass);cursor:pointer;transition:all .2s;text-align:center;
+}
+.prio-card:hover{border-color:var(--border2);}
+.prio-card.selected-low{border-color:rgba(74,155,63,.4);background:var(--agri-glow);}
+.prio-card.selected-med{border-color:rgba(212,168,83,.4);background:var(--gold-glow);}
+.prio-card.selected-high{border-color:rgba(231,76,60,.35);background:rgba(231,76,60,.08);}
+.prio-icon{font-size:20px;margin-bottom:4px;}
+.prio-label{font-size:11px;font-weight:800;color:rgba(255,255,255,.6);}
+
+/* File upload */
+.file-drop{
+  border:1.5px dashed rgba(255,255,255,.12);border-radius:11px;
+  padding:20px;text-align:center;cursor:pointer;transition:all .2s;
+}
+.file-drop:hover{border-color:rgba(255,255,255,.25);background:var(--glass);}
+.fd-icon{font-size:24px;margin-bottom:6px;}
+.fd-txt{font-size:12px;color:rgba(255,255,255,.35);}
+.fd-sub{font-size:10px;color:rgba(255,255,255,.2);margin-top:3px;}
+
+/* Submit btn */
+.btn-submit-complaint{
+  width:100%;padding:13px;border-radius:12px;
+  background:linear-gradient(135deg,var(--gold),#B8860B);
+  border:none;color:var(--navy);
+  font-family:'DM Sans',sans-serif;font-size:15px;font-weight:900;
+  cursor:pointer;transition:all .22s;margin-top:6px;
+  display:flex;align-items:center;justify-content:center;gap:9px;
+}
+.btn-submit-complaint:hover{box-shadow:0 6px 20px rgba(212,168,83,.3);transform:translateY(-1px);}
+.btn-submit-complaint:disabled{opacity:.5;cursor:not-allowed;transform:none;}
+
+/* Success state */
+.ticket-success{
+  display:none;text-align:center;padding:40px 20px;
+}
+.ts-icon{font-size:52px;margin-bottom:16px;}
+.ts-title{font-family:'Playfair Display',serif;font-size:22px;font-weight:900;
+  color:#6ECC62;margin-bottom:8px;}
+.ts-sub{font-size:14px;color:rgba(255,255,255,.45);line-height:1.6;margin-bottom:8px;}
+.ts-id{
+  display:inline-block;padding:6px 14px;border-radius:8px;
+  background:var(--agri-glow);border:1px solid rgba(74,155,63,.25);
+  font-family:'Space Mono',monospace;font-size:12px;font-weight:700;
+  color:var(--agri);margin-bottom:20px;
+}
+
+/* ═══════════════════════════════════════
+   BOTTOM — FAQ SECTION
+═══════════════════════════════════════ */
+.faq-section{
+  position:relative;z-index:1;
+  max-width:1100px;margin:0 auto;
+  padding:0 24px 80px;
+}
+.section-label{
+  font-size:11px;font-weight:800;text-transform:uppercase;
+  letter-spacing:.09em;color:rgba(255,255,255,.25);
+  margin-bottom:20px;
+  display:flex;align-items:center;gap:10px;
+}
+.section-label::after{
+  content:'';flex:1;height:1px;background:var(--border);
+}
+.faq-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px;}
+.faq-item{
+  background:var(--navy2);border:1px solid var(--border);
+  border-radius:14px;padding:18px;cursor:pointer;transition:all .2s;
+}
+.faq-item:hover{border-color:var(--border2);background:var(--glass2);}
+.faq-q{
+  font-size:14px;font-weight:700;color:#fff;
+  display:flex;align-items:flex-start;justify-content:space-between;gap:10px;
+}
+.faq-toggle{color:rgba(255,255,255,.3);font-size:16px;flex-shrink:0;transition:transform .25s;}
+.faq-a{
+  font-size:13px;color:rgba(255,255,255,.45);line-height:1.65;
+  margin-top:12px;display:none;
+}
+.faq-item.open .faq-a{display:block;}
+.faq-item.open .faq-toggle{transform:rotate(45deg);color:var(--agri);}
+
+/* ═══════════════════════════════════════
+   NOTIFICATION TOAST
+═══════════════════════════════════════ */
+.toast{
+  position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(80px);
+  background:rgba(13,27,46,.95);border:1px solid rgba(74,155,63,.3);
+  border-radius:12px;padding:12px 20px;
+  display:flex;align-items:center;gap:10px;
+  font-size:13px;font-weight:700;color:#fff;
+  backdrop-filter:blur(12px);z-index:999;
+  transition:transform .3s cubic-bezier(.34,1.56,.64,1);
+  box-shadow:0 8px 32px rgba(0,0,0,.4);white-space:nowrap;
+}
+.toast.show{transform:translateX(-50%) translateY(0);}
+.toast-icon{font-size:16px;}
+
+/* ═══════════════════════════════════════
+   SCROLL ANIMATIONS
+═══════════════════════════════════════ */
+.fade-in{opacity:0;transform:translateY(18px);transition:all .5s ease;}
+.fade-in.visible{opacity:1;transform:translateY(0);}
+
+@media(max-width:600px){
+  .hero{padding:48px 20px 36px;}
+  .chat-panel{height:560px;}
+  .f-row2{grid-template-columns:1fr;}
+  .priority-grid{grid-template-columns:1fr 1fr 1fr;}
+}
+</style>
+</head>
+<body>
+
+<div class="bg-layer"></div>
+<div class="bg-grain"></div>
+
+<!-- ══════════════════════════════════
+  NAV
+══════════════════════════════════ -->
+<nav class="nav">
+  <a class="nav-logo" href="/"><img src="/assets/logo.png" alt="AgriHire Australia"></a>
+  <div class="nav-links">
+    <a class="nav-link" href="/">Home</a>
+    <a class="nav-link" href="/pages/agrihire-pricing.html">Pricing</a>
+    <a class="nav-link" href="/pages/agrihire-visa-overseas.html">Visa Guide</a>
+    <a class="nav-btn" href="/support.html" class="nav-link" style="margin-right:8px;">Help</a>
+    <a href="/login.html">Log In</a>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════
+  HERO
+══════════════════════════════════ -->
+<div class="hero fade-in">
+  <div class="hero-badge">🌾 Support Centre</div>
+  <h1>We're here to<br><em>help you grow.</em></h1>
+  <p class="hero-sub">Got a question? Need to lodge a complaint? Our AI assistant is available 24/7 and our team responds within 4 business hours.</p>
+  <div class="hero-chips">
+    <span class="chip green" onclick="askQuick('How do I create a worker profile?')">👷 Create a profile</span>
+    <span class="chip green" onclick="askQuick('How do I post a job as an employer?')">📋 Post a job</span>
+    <span class="chip gold"  onclick="askQuick('How does the $1 application fee work?')">💰 Application fee</span>
+    <span class="chip gold"  onclick="askQuick('How do I unlock a worker\\'s contact details?')">🔓 Unlock contacts</span>
+    <span class="chip"       onclick="askQuick('What visa types are supported on AgriHire?')">🛂 Visa types</span>
+    <span class="chip"       onclick="askQuick('How does the GPS Workers Near Me feature work?')">🗺️ GPS feature</span>
+    <span class="chip"       onclick="switchToComplaint()">⚠️ Lodge a complaint</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+  MAIN — SIDEBAR + CHAT
+══════════════════════════════════ -->
+<div class="main">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar fade-in">
+
+    <!-- Contact options -->
+    <div class="sidebar-card">
+      <div class="sc-title">Contact Us</div>
+      <a class="contact-item" href="mailto:support@agrihireaustralia.com.au">
+        <div class="ci-icon green">📧</div>
+        <div>
+          <div class="ci-label">Email Support</div>
+          <div class="ci-sub">support@agrihireaustralia.com.au</div>
+        </div>
+      </a>
+      <a class="contact-item" href="https://wa.me/61400000000" target="_blank">
+        <div class="ci-icon green">💬</div>
+        <div>
+          <div class="ci-label">WhatsApp</div>
+          <div class="ci-sub">Chat with our team</div>
+        </div>
+      </a>
+      <div class="contact-item">
+        <div class="ci-icon gold">🕐</div>
+        <div>
+          <div class="ci-label">Response Time</div>
+          <div class="ci-sub">Within 4 business hours (AEST)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI status -->
+    <div class="sidebar-card">
+      <div class="sc-title">AI Assistant</div>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+        <div style="width:8px;height:8px;border-radius:50%;background:#2ECC71;box-shadow:0 0 6px rgba(46,204,113,.5);"></div>
+        <span style="font-size:13px;font-weight:700;color:#fff;">Online Now</span>
+        <span class="status-badge sb-open" style="margin-left:auto;">Available</span>
+      </div>
+      <p style="font-size:12px;color:rgba(255,255,255,.4);line-height:1.6;">
+        Our AI knows everything about AgriHire — how to use it, visa rules, award rates, and how to resolve common issues.
+      </p>
+    </div>
+
+    <!-- Quick topics -->
+    <div class="sidebar-card">
+      <div class="sc-title">Quick Topics</div>
+      <button class="topic-btn" onclick="askQuick('How do workers apply for jobs on AgriHire?')">
+        <span class="tb-icon">🧑‍🌾</span> Worker: How to apply
+        <span class="tb-arrow">→</span>
+      </button>
+      <button class="topic-btn" onclick="askQuick('How do employers post a job and manage applicants?')">
+        <span class="tb-icon">🏡</span> Employer: Post a job
+        <span class="tb-arrow">→</span>
+      </button>
+      <button class="topic-btn" onclick="askQuick('What are the subscription plans for employers?')">
+        <span class="tb-icon">💳</span> Pricing & Plans
+        <span class="tb-arrow">→</span>
+      </button>
+      <button class="topic-btn" onclick="askQuick('How does 88-day regional work tracking work?')">
+        <span class="tb-icon">📅</span> 88-Day tracking
+        <span class="tb-arrow">→</span>
+      </button>
+      <button class="topic-btn" onclick="askQuick('Can overseas workers apply for jobs in Australia through AgriHire?')">
+        <span class="tb-icon">✈️</span> Overseas workers
+        <span class="tb-arrow">→</span>
+      </button>
+      <button class="topic-btn" onclick="askQuick('What is the Pastoral Award and how does it affect farm pay rates?')">
+        <span class="tb-icon">⚖️</span> Pastoral Award rates
+        <span class="tb-arrow">→</span>
+      </button>
+      <button class="topic-btn" onclick="switchToComplaint()">
+        <span class="tb-icon">⚠️</span> Lodge a complaint
+        <span class="tb-arrow" style="color:var(--gold);">→</span>
+      </button>
+    </div>
+
+  </div><!-- /sidebar -->
+
+  <!-- CHAT PANEL -->
+  <div class="chat-panel fade-in" id="chat-panel">
+
+    <!-- Header -->
+    <div class="chat-header">
+      <div class="ch-avatar">🌾<div class="ch-online"></div></div>
+      <div class="ch-info">
+        <div class="ch-name">AgriHire AI Assistant</div>
+        <div class="ch-status" id="ch-status">Ready to help · Powered by Claude AI</div>
+      </div>
+      <div class="ch-mode-toggle">
+        <button class="cmt-btn on" id="mode-help" onclick="setMode('help')">💬 Help</button>
+        <button class="cmt-btn" id="mode-complaint" onclick="setMode('complaint')">⚠️ Complaint</button>
+      </div>
+    </div>
+
+    <!-- HELP MODE: Chat messages -->
+    <div id="help-panel" style="display:flex;flex-direction:column;flex:1;overflow:hidden;">
+      <div class="chat-messages" id="chat-messages">
+        <!-- Welcome message injected by JS -->
+      </div>
+      <div class="chat-input-area">
+        <div class="input-actions">
+          <button class="ia-btn" onclick="clearChat()">🗑 Clear</button>
+          <div class="ia-sep"></div>
+          <button class="ia-btn" onclick="setMode('complaint')">⚠️ Lodge complaint</button>
+          <span class="char-count" id="char-count">0 / 500</span>
+        </div>
+        <div class="chat-input-row">
+          <textarea class="chat-textarea" id="chat-input"
+            placeholder="Ask anything about AgriHire…"
+            rows="1" maxlength="500"
+            oninput="autoResize(this);updateCount(this)"
+            onkeydown="handleKey(event)"></textarea>
+          <button class="chat-send" id="send-btn" onclick="sendMessage()">↑</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- COMPLAINT MODE: Form -->
+    <div id="complaint-panel" style="display:none;flex:1;overflow:hidden;flex-direction:column;">
+      <div class="complaint-form-panel show" id="complaint-form">
+        <div class="cf-title">Lodge a Complaint</div>
+        <div class="cf-sub">We take every complaint seriously. Fill in the details below and our team will respond within 4 business hours.</div>
+
+        <div class="f-row2">
+          <div class="f-group">
+            <label class="f-label">Your Name <span>*</span></label>
+            <input class="f-input" id="c-name" type="text" placeholder="Alex Thompson">
+          </div>
+          <div class="f-group">
+            <label class="f-label">Email Address <span>*</span></label>
+            <input class="f-input" id="c-email" type="email" placeholder="alex@email.com">
+          </div>
+        </div>
+
+        <div class="f-group">
+          <label class="f-label">Your Account Type <span>*</span></label>
+          <select class="f-select" id="c-role">
+            <option value="">— Select —</option>
+            <option value="worker">Farm Worker</option>
+            <option value="employer">Farm Employer</option>
+            <option value="visitor">Visitor / Not registered</option>
+          </select>
+        </div>
+
+        <div class="f-group">
+          <label class="f-label">Complaint Category <span>*</span></label>
+          <select class="f-select" id="c-category">
+            <option value="">— Select category —</option>
+            <option value="payment">💰 Payment / Billing issue</option>
+            <option value="account">👤 Account / Login problem</option>
+            <option value="job">📋 Job posting issue</option>
+            <option value="application">📨 Application problem</option>
+            <option value="employer">🏡 Issue with an employer</option>
+            <option value="worker">🧑‍🌾 Issue with a worker</option>
+            <option value="visa">🛂 Visa verification issue</option>
+            <option value="gps">🗺️ GPS / location issue</option>
+            <option value="unlock">🔓 Contact unlock problem</option>
+            <option value="refund">💸 Refund request</option>
+            <option value="other">❓ Other</option>
+          </select>
+        </div>
+
+        <div class="f-group">
+          <label class="f-label">Priority Level <span>*</span></label>
+          <div class="priority-grid">
+            <div class="prio-card selected-low" id="prio-low" onclick="setPrio('low')">
+              <div class="prio-icon">🟢</div>
+              <div class="prio-label">Low</div>
+            </div>
+            <div class="prio-card" id="prio-med" onclick="setPrio('med')">
+              <div class="prio-icon">🟡</div>
+              <div class="prio-label">Medium</div>
+            </div>
+            <div class="prio-card" id="prio-high" onclick="setPrio('high')">
+              <div class="prio-icon">🔴</div>
+              <div class="prio-label">High</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="f-group">
+          <label class="f-label">Describe Your Issue <span>*</span></label>
+          <textarea class="f-textarea" id="c-message"
+            placeholder="Please describe your issue in detail. Include any relevant dates, job IDs, or error messages you've seen…"
+            rows="5"></textarea>
+        </div>
+
+        <div class="f-group">
+          <label class="f-label">Attach Screenshot (optional)</label>
+          <div class="file-drop" onclick="document.getElementById('c-file').click()">
+            <input type="file" id="c-file" style="display:none" accept="image/*,.pdf" onchange="showFileName(this)">
+            <div class="fd-icon">📎</div>
+            <div class="fd-txt" id="fd-txt">Click to attach a file</div>
+            <div class="fd-sub">PNG, JPG, PDF · max 5MB</div>
+          </div>
+        </div>
+
+        <div id="c-msg" style="display:none;"></div>
+
+        <button class="btn-submit-complaint" id="c-submit" onclick="submitComplaint()">
+          <span id="c-btn-txt">📨 Submit Complaint</span>
+          <div style="display:none;width:16px;height:16px;border-radius:50%;border:2px solid rgba(13,27,46,.3);border-top-color:var(--navy);animation:spin .6s linear infinite;" id="c-spin"></div>
+        </button>
+      </div>
+
+      <!-- Success state -->
+      <div class="ticket-success" id="ticket-success">
+        <div class="ts-icon">✅</div>
+        <div class="ts-title">Complaint Received!</div>
+        <div class="ts-sub">Your complaint has been logged and our team will respond to you within <strong style="color:#fff;">4 business hours</strong> (AEST).</div>
+        <div class="ts-id" id="ticket-id">Ticket #AH-00000</div>
+        <p class="ts-sub">In the meantime, our AI assistant can help with common questions.</p>
+        <button style="padding:10px 24px;border-radius:10px;background:var(--agri);border:none;
+          color:#fff;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:800;cursor:pointer;"
+          onclick="setMode('help')">💬 Continue to AI Chat</button>
+      </div>
+    </div>
+
+  </div><!-- /chat-panel -->
+
+</div><!-- /main -->
+
+<!-- ══════════════════════════════════
+  FAQ SECTION
+══════════════════════════════════ -->
+<div class="faq-section fade-in">
+  <div class="section-label">Common Questions</div>
+  <div class="faq-grid" id="faq-grid"></div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast">
+  <span class="toast-icon">✅</span>
+  <span id="toast-txt">Done!</span>
+</div>
+
+<!-- ══════════════════════════════════
+  JAVASCRIPT
+══════════════════════════════════ -->
+<script>
+// ─── CONFIG ──────────────────────────────────────────
+const SYSTEM_PROMPT = `You are the official support AI for AgriHire Australia — Australia's specialised agricultural recruitment platform. You are friendly, professional, knowledgeable, and speak plain Australian English.
+
+Your role is to help TWO types of users:
+1. FARM WORKERS — who use the platform to find farm work across Australia
+2. FARM EMPLOYERS — who use the platform to find workers for their farms
+
+KEY PLATFORM KNOWLEDGE:
+
+WORKERS:
+- Workers create a free profile (6 steps): personal info → visa & work rights → skills → CV/certs → location/availability → publish
+- Workers can see nearby farm jobs on the GPS "Farms Near Me" map
+- Workers pay $1 AUD to apply for a job (processed via Stripe)
+- Workers can track their 88-day regional work progress
+- Workers can set availability: Ready Now / Open to Offers / Unavailable
+- Profile includes VEVO visa verification
+- Workers in Australia: can apply to "Inside Australia" and "Both" jobs
+- Overseas workers: can apply to "Outside Australia" and "Both" jobs only
+
+EMPLOYERS:
+- Employers register (6 steps): farm details + ABN → address + GPS + photos → accommodation hub → post first job → subscription → launch
+- Subscription plans: Single Post $99 / Monthly $300/mo (5 jobs) / Quarterly $600/3mo (10 jobs) / Annual $800/yr (20 jobs)
+- Employers can view workers on the GPS "Workers Near Me" map
+- Employers pay $10 AUD to unlock a worker's phone number, email, and WhatsApp
+- Employers post jobs with 3 modes: Inside Australia only / Outside Australia (overseas) / Both
+- Employers manage applicants through a pipeline: New → Shortlisted → Interview → Offered → Rejected
+- Employers can generate job offers with Pastoral Award MA000035 rates
+
+VISA TYPES SUPPORTED:
+417 (Working Holiday) · 462 (Work & Holiday) · 482 (TSS) · 494 (Regional Sponsored) · 186 (ENS) · 491 (Skilled Regional) · 191 (Regional PR) · 189 (Skilled Independent) · 190 (State Nominated) · 485 (Temp Graduate) · 500 (Student) · Australian PR / Citizen
+
+88-DAY RULE:
+- WHV holders (417/462) need 88 days of specified regional work to extend their visa to a second/third year
+- AgriHire tracks 88-day progress automatically
+- Farm work in regional Australia qualifies
+
+PASTORAL AWARD MA000035 (Effective 1 July 2025):
+- Level 1: $24.28/hr (full-time), $30.35/hr (casual with 25% loading)
+- Level 4: $25.85/hr (full-time), $32.31/hr (casual)
+- Level 8: $30.21/hr (full-time), $37.76/hr (casual)
+- Accommodation deduction: $159.34/week
+
+GPS FEATURES:
+- Workers Near Me (employer view): shows workers on a map by location, filterable by visa/skills/availability
+- Farms Near Me (worker view): shows job listings on a map nearby
+
+COMPLAINTS/ISSUES:
+- Payment issues: tell them to use the complaint form or email support@agrihireaustralia.com.au
+- Refund requests: direct to complaint form, team responds within 4 business hours
+- Visa verification issues: advise to re-upload documents or contact support
+- Login/account issues: advise password reset via login page, or contact support
+
+TONE:
+- Warm, helpful, direct. Not overly formal.
+- Use Australian spelling and expressions
+- If you don't know something specific, say so and direct them to the support email
+- Keep answers focused and practical — no waffle
+- Use emojis sparingly but naturally
+
+Always end complex answers with: "Is there anything else I can help you with? 😊"`;
+
+let chatHistory = [];
+let currentMode = 'help';
+let selectedPrio = 'low';
+
+// ─── INIT ─────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  addWelcomeMessage();
+  renderFAQ();
+  observeFadeIns();
+});
+
+// ─── WELCOME MESSAGE ──────────────────────────────────
+function addWelcomeMessage() {
+  const now = new Date().toLocaleTimeString('en-AU', { hour: '2-digit', minute: '2-digit' });
+  const html = `
+    <div class="msg-row ai">
+      <div class="msg-avatar ai">🌾</div>
+      <div>
+        <div class="msg-bubble ai">
+          <strong>G'day! 👋</strong><br><br>
+          I'm AgriHire's AI support assistant. I can help you with:
+          <br><br>
+          🧑‍🌾 <strong>Workers</strong> — creating a profile, applying for jobs, visa questions, 88-day tracking<br>
+          🏡 <strong>Employers</strong> — posting jobs, managing applicants, subscription plans, pay rates<br>
+          ⚠️ <strong>Complaints</strong> — if something's gone wrong, I can help or direct you to lodge a formal complaint
+          <br><br>
+          What can I help you with today?
+        </div>
+        <div class="chat-suggestions">
+          <span class="cs-chip" onclick="askQuick('How do I create a worker profile?')">Create a profile</span>
+          <span class="cs-chip" onclick="askQuick('How do I post a job?')">Post a job</span>
+          <span class="cs-chip" onclick="askQuick('How does the $1 apply fee work?')">Apply fee</span>
+          <span class="cs-chip" onclick="switchToComplaint()">Lodge complaint</span>
+        </div>
+        <div class="msg-time ai-time">${now}</div>
+      </div>
+    </div>`;
+  document.getElementById('chat-messages').insertAdjacentHTML('beforeend', html);
+}
+
+// ─── SEND MESSAGE ─────────────────────────────────────
+async function sendMessage(overrideText) {
+  const input = document.getElementById('chat-input');
+  const text  = (overrideText || input.value).trim();
+  if (!text) return;
+  if (!overrideText) { input.value = ''; autoResize(input); updateCount(input); }
+
+  appendUserMsg(text);
+  chatHistory.push({ role: 'user', content: text });
+
+  showTyping(true);
+  document.getElementById('send-btn').disabled = true;
+  document.getElementById('ch-status').textContent = 'Thinking…';
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        system: SYSTEM_PROMPT,
+        messages: chatHistory
+      })
+    });
+
+    const data = await res.json();
+    const reply = data.content?.[0]?.text || 'Sorry, I had trouble processing that. Please try again or email us at support@agrihireaustralia.com.au';
+
+    chatHistory.push({ role: 'assistant', content: reply });
+    showTyping(false);
+    appendAIMsg(reply);
+    document.getElementById('ch-status').textContent = 'Ready to help · Powered by Claude AI';
+
+  } catch(e) {
+    showTyping(false);
+    appendAIMsg("Sorry, I'm having trouble connecting right now. Please email us at **support@agrihireaustralia.com.au** and we'll help you straight away! 😊");
+    document.getElementById('ch-status').textContent = 'Ready to help · Powered by Claude AI';
+  }
+
+  document.getElementById('send-btn').disabled = false;
+  scrollToBottom();
+}
+
+// ─── QUICK ASK ────────────────────────────────────────
+window.askQuick = function(text) {
+  setMode('help');
+  sendMessage(text);
+};
+window.switchToComplaint = function() { setMode('complaint'); };
+
+// ─── APPEND MESSAGES ──────────────────────────────────
+function appendUserMsg(text) {
+  const now = new Date().toLocaleTimeString('en-AU', { hour:'2-digit', minute:'2-digit' });
+  const html = `
+    <div class="msg-row user">
+      <div class="msg-avatar user-av">👤</div>
+      <div>
+        <div class="msg-bubble user">${escHtml(text)}</div>
+        <div class="msg-time">${now}</div>
+      </div>
+    </div>`;
+  document.getElementById('chat-messages').insertAdjacentHTML('beforeend', html);
+  scrollToBottom();
+}
+
+function appendAIMsg(text) {
+  const now = new Date().toLocaleTimeString('en-AU', { hour:'2-digit', minute:'2-digit' });
+  const formatted = formatMsg(text);
+  const html = `
+    <div class="msg-row ai">
+      <div class="msg-avatar ai">🌾</div>
+      <div>
+        <div class="msg-bubble ai">${formatted}</div>
+        <div class="msg-time ai-time">${now}</div>
+      </div>
+    </div>`;
+  document.getElementById('chat-messages').insertAdjacentHTML('beforeend', html);
+  scrollToBottom();
+}
+
+function formatMsg(text) {
+  return escHtml(text)
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\n\n/g, '<br><br>')
+    .replace(/\n/g, '<br>');
+}
+
+function escHtml(t) {
+  return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+// ─── TYPING INDICATOR ─────────────────────────────────
+function showTyping(show) {
+  const existing = document.getElementById('typing-row');
+  if (show) {
+    if (existing) return;
+    const html = `
+      <div class="msg-row ai" id="typing-row">
+        <div class="msg-avatar ai">🌾</div>
+        <div class="typing-indicator show">
+          <div class="typing-dots">
+            <div class="td"></div><div class="td"></div><div class="td"></div>
+          </div>
+          <span class="typing-txt">Typing…</span>
+        </div>
+      </div>`;
+    document.getElementById('chat-messages').insertAdjacentHTML('beforeend', html);
+    scrollToBottom();
+  } else {
+    if (existing) existing.remove();
+  }
+}
+
+// ─── MODE SWITCH (Help / Complaint) ───────────────────
+window.setMode = function(mode) {
+  currentMode = mode;
+  const isComplaint = mode === 'complaint';
+
+  document.getElementById('mode-help').className      = 'cmt-btn' + (!isComplaint ? ' on' : '');
+  document.getElementById('mode-complaint').className = 'cmt-btn' + (isComplaint  ? ' on complaint-mode' : '');
+  document.getElementById('help-panel').style.display      = isComplaint ? 'none' : 'flex';
+  document.getElementById('complaint-panel').style.display = isComplaint ? 'flex' : 'none';
+  document.getElementById('ch-status').textContent = isComplaint
+    ? 'Submit a formal complaint — we respond in 4hrs'
+    : 'Ready to help · Powered by Claude AI';
+};
+
+// ─── PRIORITY ─────────────────────────────────────────
+window.setPrio = function(p) {
+  selectedPrio = p;
+  ['low','med','high'].forEach(x => {
+    const el = document.getElementById('prio-' + x);
+    el.className = 'prio-card';
+    if (x === p) el.classList.add('selected-' + x);
+  });
+};
+
+// ─── SUBMIT COMPLAINT ─────────────────────────────────
+window.submitComplaint = async function() {
+  const name     = document.getElementById('c-name').value.trim();
+  const email    = document.getElementById('c-email').value.trim();
+  const role     = document.getElementById('c-role').value;
+  const category = document.getElementById('c-category').value;
+  const message  = document.getElementById('c-message').value.trim();
+
+  if (!name || !email || !role || !category || !message) {
+    showCMsg('Please fill in all required fields.', 'error');
+    return;
+  }
+  if (!email.includes('@')) {
+    showCMsg('Please enter a valid email address.', 'error');
+    return;
+  }
+
+  const btn  = document.getElementById('c-submit');
+  const txt  = document.getElementById('c-btn-txt');
+  const spin = document.getElementById('c-spin');
+  btn.disabled = true; txt.style.display='none'; spin.style.display='block';
+
+  // Simulate submission (replace with real Supabase insert)
+  await new Promise(r => setTimeout(r, 1600));
+
+  // Generate ticket ID
+  const ticketId = 'AH-' + Date.now().toString().slice(-5);
+  document.getElementById('ticket-id').textContent = 'Ticket #' + ticketId;
+
+  // Hide form, show success
+  document.getElementById('complaint-form').style.display = 'none';
+  document.getElementById('ticket-success').style.display = 'block';
+
+  // Add to chat history as context
+  chatHistory.push({
+    role: 'user',
+    content: `[COMPLAINT SUBMITTED] Category: ${category}, Priority: ${selectedPrio}, Message: ${message}`
+  });
+
+  showToast('✅ Complaint submitted — Ticket #' + ticketId);
+};
+
+function showCMsg(txt, type) {
+  const el = document.getElementById('c-msg');
+  el.textContent = txt;
+  el.style.display = 'block';
+  el.style.cssText = `display:block;padding:10px 14px;border-radius:9px;font-size:12px;font-weight:700;
+    margin-bottom:12px;background:${type==='error'?'rgba(231,76,60,.1)':'rgba(74,155,63,.1)'};
+    border:1px solid ${type==='error'?'rgba(231,76,60,.25)':'rgba(74,155,63,.25)'};
+    color:${type==='error'?'#FF8080':'#6ECC62'};`;
+}
+
+// ─── HELPERS ──────────────────────────────────────────
+window.clearChat = function() {
+  chatHistory = [];
+  document.getElementById('chat-messages').innerHTML = '';
+  addWelcomeMessage();
+};
+
+window.handleKey = function(e) {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); }
+};
+
+window.autoResize = function(el) {
+  el.style.height = 'auto';
+  el.style.height = Math.min(el.scrollHeight, 120) + 'px';
+};
+
+window.updateCount = function(el) {
+  document.getElementById('char-count').textContent = el.value.length + ' / 500';
+};
+
+window.showFileName = function(input) {
+  const f = input.files[0];
+  document.getElementById('fd-txt').textContent = f ? f.name : 'Click to attach a file';
+};
+
+function scrollToBottom() {
+  const el = document.getElementById('chat-messages');
+  if (el) el.scrollTop = el.scrollHeight;
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  document.getElementById('toast-txt').textContent = msg;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 4000);
+}
+
+// ─── FAQ DATA + RENDER ────────────────────────────────
+const FAQ_DATA = [
+  {
+    q: 'How do I create a worker profile?',
+    a: 'Click "Register" → select "Farm Worker" → complete the 6-step profile builder: personal details, visa & work rights, skills, CV/certificates, location, and publish. Your profile will then appear on the GPS Workers Near Me map for employers to discover.'
+  },
+  {
+    q: 'Why do I need to pay $1 to apply for a job?',
+    a: 'The $1 application fee helps ensure quality applications and reduces spam. It\'s a small one-time fee per application, paid securely via Stripe. This makes sure both employers and workers are serious about the opportunity.'
+  },
+  {
+    q: 'How does the GPS "Workers Near Me" feature work for employers?',
+    a: 'After registering, employers can open the Workers Near Me map to see worker profiles plotted by location. You can filter by visa type, availability, skills, and radius. Click a pin to preview a profile — pay $10 AUD to unlock the full contact details.'
+  },
+  {
+    q: 'What employer subscription plans are available?',
+    a: 'Single Post: $99 for 1 job / 30 days. Monthly: $300/month for 5 job slots. Quarterly: $600 for 3 months / 10 slots (most popular). Annual: $800/year for 20 slots (best value at $40/job). All plans include the applicant pipeline and GPS access.'
+  },
+  {
+    q: 'What is the 88-day regional work rule?',
+    a: 'Working Holiday visa holders (417 & 462) can extend their visa to a second or third year by completing 88 days of specified regional work — which includes farm work across most of rural Australia. AgriHire automatically tracks your 88-day progress on your worker profile.'
+  },
+  {
+    q: 'Can overseas workers apply for jobs on AgriHire?',
+    a: 'Yes! Employers can post jobs with three targeting options: Inside Australia (only current residents apply), Outside Australia (overseas applicants only — e.g. for 482/494 sponsorship), or Both. Overseas workers appear in a separate panel on the employer\'s GPS map.'
+  },
+  {
+    q: 'What visa types does AgriHire support?',
+    a: 'All 12 main visa types: 417 WHV, 462 Work & Holiday, 482 TSS, 494 Regional Sponsored, 186 ENS, 491 Skilled Regional, 191 Regional PR, 189 Skilled Independent, 190 State Nominated, 485 Temp Graduate, 500 Student, and Australian PR/Citizen.'
+  },
+  {
+    q: 'How are farm pay rates calculated?',
+    a: 'AgriHire uses the Pastoral Award MA000035 (effective 1 July 2025). Full-time rates range from $24.28/hr (Level 1) to $30.21/hr (Level 8). Casual rates include a 25% loading. The built-in pay calculator in the job offer generator handles this automatically.'
+  },
+  {
+    q: 'How do I request a refund?',
+    a: 'Use the "Lodge a Complaint" form on this page and select "Refund Request" as the category. Include your email, transaction date, and reason. Our team reviews all refund requests and responds within 4 business hours (AEST).'
+  },
+  {
+    q: 'I can\'t log into my account — what do I do?',
+    a: 'Click "Forgot password?" on the login page and enter your email. You\'ll receive a reset link within a few minutes. If you don\'t receive it, check your spam folder or contact support@agrihireaustralia.com.au with your registered email.'
+  },
+  {
+    q: 'How does VEVO visa verification work?',
+    a: 'Workers enter their visa details during profile setup. AgriHire cross-references this with the VEVO system (via the Department of Home Affairs) to display a verified badge. Employers can see the verification status on worker profiles without viewing personal visa documents.'
+  },
+  {
+    q: 'Does my farm need to be registered to post jobs?',
+    a: 'Yes — employers complete a 6-step registration that includes your ABN (Australian Business Number), farm address, and details. This ensures compliance with Australian employment law and builds trust with job seekers. ABN verification is automatic.'
+  }
+];
+
+function renderFAQ() {
+  const grid = document.getElementById('faq-grid');
+  grid.innerHTML = FAQ_DATA.map((item, i) => `
+    <div class="faq-item" onclick="toggleFAQ(this)">
+      <div class="faq-q">
+        <span>${item.q}</span>
+        <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-a">${item.a}</div>
+    </div>
+  `).join('');
+}
+
+window.toggleFAQ = function(el) {
+  el.classList.toggle('open');
+};
+
+// ─── SCROLL ANIMATIONS ────────────────────────────────
+function observeFadeIns() {
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+}
+</script>
+<style>@keyframes spin{to{transform:rotate(360deg)}}</style>
+</body>
+</html>

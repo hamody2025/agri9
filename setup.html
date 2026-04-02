@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgriHire — Quick Setup</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@900&family=DM+Sans:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0D1B2E;--agri:#4A9B3F;--gold:#D4A843;--red:#E74C3C;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--navy);color:#fff;font-family:'DM Sans',sans-serif;min-height:100vh;padding:40px 20px;}
+.wrap{max-width:700px;margin:0 auto;}
+.logo{text-align:center;margin-bottom:36px;}
+.logo img{height:40px;}
+h1{font-family:'Playfair Display',serif;font-size:32px;font-weight:900;text-align:center;margin-bottom:8px;}
+h1 span{color:var(--gold);}
+.sub{text-align:center;color:rgba(255,255,255,.45);font-size:15px;margin-bottom:36px;line-height:1.6;}
+.card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:28px;margin-bottom:20px;}
+.step-num{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;
+  border-radius:50%;background:var(--agri);font-size:12px;font-weight:900;margin-right:10px;flex-shrink:0;}
+.step-title{font-size:16px;font-weight:800;color:#fff;display:flex;align-items:center;margin-bottom:14px;}
+.step-sub{font-size:13px;color:rgba(255,255,255,.45);line-height:1.6;margin-bottom:16px;}
+.f-label{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;
+  color:rgba(255,255,255,.35);margin-bottom:5px;display:block;margin-top:12px;}
+.f-input{width:100%;padding:11px 14px;background:rgba(255,255,255,.07);
+  border:1.5px solid rgba(255,255,255,.12);border-radius:10px;
+  color:#fff;font-family:'Space Mono',monospace;font-size:12px;outline:none;transition:all .2s;}
+.f-input::placeholder{color:rgba(255,255,255,.2);font-family:'DM Sans',sans-serif;}
+.f-input:focus{border-color:var(--agri);background:rgba(255,255,255,.1);}
+.link-btn{display:inline-flex;align-items:center;gap:7px;padding:9px 18px;border-radius:9px;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);
+  color:rgba(255,255,255,.7);font-size:12px;font-weight:700;text-decoration:none;
+  transition:all .2s;margin-bottom:4px;}
+.link-btn:hover{background:rgba(255,255,255,.14);color:#fff;}
+.btn-main{width:100%;padding:15px;border-radius:13px;background:var(--agri);border:none;
+  color:#fff;font-family:'DM Sans',sans-serif;font-size:16px;font-weight:900;
+  cursor:pointer;transition:all .22s;margin-top:20px;
+  display:flex;align-items:center;justify-content:center;gap:10px;}
+.btn-main:hover{background:#3A8A2F;transform:translateY(-1px);}
+.btn-main:disabled{opacity:.5;cursor:not-allowed;transform:none;}
+.msg{padding:12px 16px;border-radius:10px;font-size:13px;font-weight:700;
+  margin-top:14px;display:none;}
+.msg.ok{background:rgba(74,155,63,.15);border:1px solid rgba(74,155,63,.3);color:#6ECC62;display:block;}
+.msg.err{background:rgba(231,76,60,.12);border:1px solid rgba(231,76,60,.25);color:#FF8080;display:block;}
+.note{font-size:11px;color:rgba(255,255,255,.25);margin-top:8px;line-height:1.5;}
+.done-card{display:none;background:rgba(74,155,63,.08);border:1px solid rgba(74,155,63,.25);
+  border-radius:18px;padding:32px;text-align:center;margin-bottom:20px;}
+.done-icon{font-size:52px;margin-bottom:14px;}
+.done-title{font-family:'Playfair Display',serif;font-size:24px;font-weight:900;color:#6ECC62;margin-bottom:8px;}
+.done-sub{font-size:14px;color:rgba(255,255,255,.5);margin-bottom:24px;}
+.done-links{display:flex;flex-direction:column;gap:10px;}
+.done-link{display:block;padding:13px;border-radius:12px;text-align:center;
+  font-size:14px;font-weight:800;text-decoration:none;transition:all .2s;}
+.dl-green{background:var(--agri);color:#fff;}
+.dl-green:hover{background:#3A8A2F;}
+.dl-gold{background:rgba(212,168,83,.15);border:1.5px solid rgba(212,168,83,.35);color:var(--gold);}
+.dl-gold:hover{background:rgba(212,168,83,.25);}
+.spinner{width:18px;height:18px;border-radius:50%;border:2.5px solid rgba(255,255,255,.3);
+  border-top-color:#fff;animation:spin .6s linear infinite;display:none;}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="logo"><img src="/assets/logo.png" alt="AgriHire Australia"></div>
+
+  <h1>Quick <span>Setup</span></h1>
+  <div class="sub">Enter your Supabase credentials to activate the full platform.<br>Takes about 2 minutes.</div>
+
+  <!-- DONE STATE -->
+  <div class="done-card" id="done-card">
+    <div class="done-icon">🌾</div>
+    <div class="done-title">AgriHire is Live!</div>
+    <div class="done-sub">Your platform is connected and ready for users to sign up.</div>
+    <div class="done-links">
+      <a class="done-link dl-green" href="/login.html">👉 Go to Login Page</a>
+      <a class="done-link dl-gold" href="/">👉 View Landing Page</a>
+      <a class="done-link" style="color:rgba(255,255,255,.4);font-size:13px;" href="https://app.supabase.com" target="_blank">Open Supabase Dashboard ↗</a>
+    </div>
+  </div>
+
+  <!-- STEP 1: Get Supabase keys -->
+  <div class="card" id="step1-card">
+    <div class="step-title"><span class="step-num">1</span> Get Your Supabase Keys</div>
+    <div class="step-sub">If you haven't created a Supabase project yet, do that first. Takes 2 minutes and it's free.</div>
+    <a class="link-btn" href="https://supabase.com" target="_blank">🚀 Open Supabase →</a>
+    <div class="step-sub" style="margin-top:12px;">
+      Once your project is created:<br>
+      → Go to <strong style="color:#fff;">Settings → API</strong><br>
+      → Copy your <strong style="color:var(--gold);">Project URL</strong> and <strong style="color:var(--gold);">anon public key</strong>
+    </div>
+    <div class="f-label">Project URL</div>
+    <input class="f-input" id="sb-url" type="text" placeholder="https://xxxxxxxxxxxxxxxx.supabase.co">
+    <div class="f-label">Anon Public Key</div>
+    <input class="f-input" id="sb-key" type="text" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...">
+    <div class="note">🔒 These keys are public-safe — they work with Row Level Security on your database.</div>
+  </div>
+
+  <!-- STEP 2: Run schema -->
+  <div class="card">
+    <div class="step-title"><span class="step-num">2</span> Set Up the Database</div>
+    <div class="step-sub">Run the database schema in Supabase to create all tables, security rules, and automatic triggers.</div>
+    <a class="link-btn" href="/supabase-schema.sql" download>⬇️ Download schema.sql</a>
+    <div class="step-sub" style="margin-top:12px;">
+      Then in Supabase:<br>
+      → <strong style="color:#fff;">SQL Editor → New Query</strong><br>
+      → Paste the file contents → Press <strong style="color:var(--agri);">Run</strong> ✅
+    </div>
+    <a class="link-btn" href="https://app.supabase.com" target="_blank">📂 Open SQL Editor →</a>
+  </div>
+
+  <!-- STEP 3: Enable Auth providers -->
+  <div class="card">
+    <div class="step-title"><span class="step-num">3</span> Enable Login Methods</div>
+    <div class="step-sub">In Supabase: <strong style="color:#fff;">Authentication → Providers</strong></div>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;background:rgba(255,255,255,.04);border-radius:9px;">
+        <span style="font-size:18px;">📧</span>
+        <div>
+          <div style="font-size:13px;font-weight:700;color:#fff;">Email / Password</div>
+          <div style="font-size:11px;color:rgba(255,255,255,.4);">Enable → ✅ Confirm email recommended</div>
+        </div>
+        <span style="margin-left:auto;font-size:11px;font-weight:800;color:var(--agri);">Required</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;background:rgba(255,255,255,.04);border-radius:9px;">
+        <span style="font-size:18px;">🔵</span>
+        <div>
+          <div style="font-size:13px;font-weight:700;color:#fff;">Google OAuth</div>
+          <div style="font-size:11px;color:rgba(255,255,255,.4);">Optional — needs Google Cloud Console setup</div>
+        </div>
+        <span style="margin-left:auto;font-size:11px;font-weight:800;color:rgba(255,255,255,.3);">Optional</span>
+      </div>
+    </div>
+    <div class="step-sub" style="margin-top:14px;">
+      Also set <strong style="color:#fff;">Authentication → URL Configuration → Site URL</strong> to your domain.
+    </div>
+  </div>
+
+  <!-- ACTIVATE BUTTON -->
+  <div class="msg" id="msg"></div>
+  <button class="btn-main" id="btn-activate" onclick="activate()">
+    <span id="btn-txt">✅ Activate AgriHire Platform</span>
+    <div class="spinner" id="btn-spin"></div>
+  </button>
+  <div class="note" style="text-align:center;margin-top:10px;">
+    This saves your keys and updates all pages to use your Supabase project.
+  </div>
+</div>
+
+<script>
+// We'll store the keys in localStorage so the JS files can read them
+// In production you'd hardcode these — this is a convenience setup tool
+
+async function activate() {
+  const url = document.getElementById('sb-url').value.trim()
+  const key = document.getElementById('sb-key').value.trim()
+
+  if (!url || !key) return showMsg('Please enter both your Supabase URL and anon key.', 'err')
+  if (!url.includes('supabase.co')) return showMsg('URL should look like: https://xxxxxxxx.supabase.co', 'err')
+  if (!key.startsWith('eyJ')) return showMsg('The anon key should start with "eyJ..."', 'err')
+
+  setBusy(true)
+
+  // Test the connection
+  try {
+    const res = await fetch(`${url}/rest/v1/`, {
+      headers: { 'apikey': key, 'Authorization': `Bearer ${key}` }
+    })
+    if (!res.ok && res.status !== 404) throw new Error(`Status ${res.status}`)
+  } catch(e) {
+    setBusy(false)
+    return showMsg('❌ Could not connect. Double-check your URL and key.', 'err')
+  }
+
+  // Save to localStorage (pages read from here)
+  localStorage.setItem('SUPABASE_URL', url)
+  localStorage.setItem('SUPABASE_ANON', key)
+
+  setBusy(false)
+  showMsg('✅ Connected successfully!', 'ok')
+
+  setTimeout(() => {
+    document.getElementById('done-card').style.display = 'block'
+    document.getElementById('done-card').scrollIntoView({ behavior: 'smooth' })
+  }, 800)
+}
+
+function setBusy(on) {
+  document.getElementById('btn-activate').disabled = on
+  document.getElementById('btn-txt').style.display  = on ? 'none' : 'inline'
+  document.getElementById('btn-spin').style.display = on ? 'block' : 'none'
+}
+
+function showMsg(txt, type) {
+  const el = document.getElementById('msg')
+  el.textContent = txt
+  el.className = 'msg ' + type
+}
+
+// Pre-fill if already saved
+localStorage.setItem('SUPABASE_URL', 'https://mewcxakzbczcalicuubq.supabase.co');
+localStorage.setItem('SUPABASE_ANON', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1ld2N4YWt6YmN6Y2FsaWN1dWJxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzMzMDIzMjcsImV4cCI6MjA4ODg3ODMyN30.ulxbRBP9rx1rYJd2DGqGegSmmlb7GmCpXQMsskuB-uA');
+const savedUrl = localStorage.getItem('SUPABASE_URL')
+const savedKey = localStorage.getItem('SUPABASE_ANON')
+if (savedUrl) document.getElementById('sb-url').value = savedUrl
+if (savedKey) document.getElementById('sb-key').value = savedKey
+</script>
+</body>
+</html>
